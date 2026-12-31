@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cantar cifras</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cantar"><meta name="theme-color" content="#2453C7">
+<style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(mono.woff2) format("woff2");font-weight:100 800;font-display:swap}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F9FC,#0F172E);--card:light-dark(#fff,#16203A);--ink:light-dark(#14254A,#E6ECF8);--mut:light-dark(#566585,#A3B0CC);--line:light-dark(#DCE4F0,#2A3759);--royal:light-dark(#2453C7,#8AA4F6);--fill:#2453C7;--ceu:light-dark(#E3F2FC,#1D3157);--gold:light-dark(#8A6500,#F0C44C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;text-align:center;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1{line-height:1.08;font-weight:800;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+:focus-visible{outline:3px solid #58B4EA;outline-offset:2px}
+.w{max-width:720px;margin:auto;padding-inline:16px}[hidden]{display:none!important}
+a{color:var(--royal)}.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="lista">
+<style>
+.capa{background:#2453C7;color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 0 0}
+.capa h1{font-size:44px}.capa p{color:#DCE8FF;margin-top:6px}
+.capa svg{display:block;width:100%;height:132px;margin-top:20px}
+.filtros{padding-block:18px 8px;display:grid;gap:10px}
+.filtros input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px;font-size:16px;text-align:center}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{padding:0 4px;font-size:14px}
+#itens{list-style:none;margin:0;padding:0 0 12px;display:grid;gap:8px}
+#itens li{display:grid;grid-template-columns:minmax(0,1fr) 52px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#itens button{border:0;border-radius:0;background:none}
+.ab{padding:12px 4px 12px 56px;font-weight:400}.ab b{display:block;font-size:17px;line-height:1.25}
+.ab span{display:block;color:var(--mut);font-size:14px;margin-top:2px}.ab i{font-style:normal;color:var(--royal);font-weight:600}
+.st svg{width:24px;height:24px;display:block;margin:auto}
+#dnv input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;text-align:center}#itens li.sem{background:none;border-style:dashed}
+</style>
+<header class="capa"><div class="w"><h1>Cantar</h1><p id="resumo"></p></div>
+<svg id="braco" viewBox="0 0 393 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Braço de violão com o acorde de Sol maior"></svg></header>
+<div class="w">
+<div class="filtros"><input id="busca" type="search" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista">
+<div class="seg" id="spl" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div class="seg" id="seg"></div>
+<div class="op"><button id="soac" aria-pressed="false">Só com acordes</button><button id="nova">Nova música</button></div></div>
+<ul id="itens"></ul><p class="mut" id="vazio" hidden>Nenhuma música nesse filtro.</p>
+<p class="mut" style="padding:8px 0">Acordes tirados do cifras.com.br e do Cifra Club, com as seções resumidas. Nas marcadas “a conferir”, desconfie mais. A gravação ao vivo pode estar em outro tom: ajuste no botão Tom.</p>
+<section style="padding:14px 0 26px;display:grid;gap:10px"><p id="off" role="status" style="font-weight:600"></p><p class="mut">Suas anotações, tons e cifras coladas ficam só neste aparelho. Faça uma cópia de vez em quando.</p><div class="op"><button id="bk">Fazer cópia</button><button id="rb">Restaurar cópia</button></div><input type="file" id="arq" accept=".json,application/json" hidden aria-label="Arquivo da cópia"><p class="mut" id="bkm" role="status"></p></section>
+</div>
+</main>
+
+<main id="tela" hidden>
+<style>
+.topo{padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.topo .w{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding-block:8px}
+.topo button{padding:0;border:0;background:none}.topo svg{width:24px;height:24px;display:block;margin:auto}
+.topo h1{font-size:20px;line-height:1.2}.topo p{font-size:14px;color:var(--mut)}
+.aj{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:14px 10px}
+.pas{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:4px}
+.pas button{border:0;background:var(--ceu);font-size:22px;padding:0}.pas small{display:block;font-size:13px;color:var(--mut);line-height:1.2}.pas b{font-size:19px;line-height:1.25}
+.op{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.op button{font-size:14px}
+#aviso{padding-block:10px 0}
+.sec{padding-block:18px 4px}.sec h2{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.lin{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-bottom:8px}
+.ac{min-width:52px;min-height:46px;padding:0 10px;background:var(--ceu);border:0;color:var(--royal);font-weight:700;font-size:calc(19px*var(--z,1))}
+.vz{color:var(--gold);font-weight:700;font-size:16px;padding-inline:4px}
+#folha pre{font:calc(13px*var(--z,1))/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;text-align:left;overflow-x:auto;margin:0;padding:4px 0}
+#folha pre b{color:var(--royal);cursor:pointer}
+.rit{display:flex;justify-content:center;gap:2px;margin-top:8px}.rit span{flex:1 1 0;max-width:24px;height:34px;border-radius:6px;background:var(--ceu);display:grid;place-items:center;font-weight:700;color:var(--royal)}.rit .n{background:none;color:var(--mut)}.rit .g{margin-left:5px}
+.not{padding-block:22px 8px;display:grid;gap:8px}.not label{font-weight:700;font-size:15px;color:var(--mut)}
+textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-size:16px}
+#ed textarea{font:16px/1.45 "JetBrains Mono",ui-monospace,monospace;min-height:260px;white-space:pre;overflow-x:auto}
+#ed{padding-block:14px;display:grid;gap:10px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:14px 100px}.nav button{font-size:14px;line-height:1.2;padding:8px}
+.barra{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.barra .w{display:flex;gap:8px;justify-content:center}.barra button{padding:0 12px}#rola{flex:1;max-width:220px;background:var(--fill);border-color:var(--fill);color:#fff}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(320px,90vw);text-align:center}dialog::backdrop{background:rgba(10,20,45,.55)}
+dialog h2{font-size:28px}dialog svg{width:210px;display:block;margin:6px auto}
+</style>
+<div class="topo"><div class="w"><button id="volta" aria-label="Voltar para a lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="tit"></h1><p id="art"></p></div><button id="fav" aria-label="Favorita"></button></div></div>
+<div class="w">
+<div class="aj">
+<div class="pas"><button id="tm" aria-label="Descer meio tom">−</button><div><small>Tom</small><b id="vt"></b></div><button id="tp" aria-label="Subir meio tom">+</button></div>
+<div class="pas"><button id="cm" aria-label="Capotraste uma casa abaixo">−</button><div><small>Capotraste</small><b id="vc"></b></div><button id="cp" aria-label="Capotraste uma casa acima">+</button></div>
+</div>
+<div class="op"><button id="facil">Capo mais fácil</button><button id="simp" aria-pressed="false">Simplificar</button><button id="orig">Original</button></div>
+<p class="mut" id="aviso" role="status"></p>
+<div id="ritmo"></div>
+<div id="folha"></div>
+<div id="ed" hidden><h2 style="font-size:20px">Minha versão</h2><p class="mut">Cole ou escreva sua cifra. Seções entre colchetes, como [Refrão]. O tom e o capo funcionam nela também.</p><textarea id="txt" aria-label="Texto da minha versão" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="op"><button id="sv" aria-pressed="true">Salvar</button><button id="cx">Cancelar</button><button id="rs">Voltar à cifra pronta</button></div></div>
+<div class="not"><span class="mut" style="font-weight:700">Como está essa música?</span><div class="seg" style="grid-template-columns:repeat(3,1fr)" id="sts"></div>
+<label for="obs">Anotações</label><textarea id="obs" rows="3" placeholder="Ex.: entrar depois da segunda volta"></textarea><p class="mut" id="onde"></p>
+<div class="op"><button id="edita">Editar ou colar cifra</button><button id="apaga" hidden>Apagar música</button></div><p><a id="fonte" target="_blank" rel="noopener">Abrir a cifra com letra no site</a></p></div>
+<div class="nav"><button id="ant"></button><button id="prox"></button></div>
+</div>
+<div class="barra"><div class="w"><button id="zm" aria-label="Diminuir letra">A−</button><button id="zp" aria-label="Aumentar letra">A+</button><button id="rola">Rolar</button><button id="vel" aria-label="Velocidade da rolagem">1×</button></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="dn"><h2 id="dn"></h2><div id="dd"></div><p class="mut" id="dt"></p><div class="op" style="margin-top:12px"><button id="df">Fechar</button></div></dialog>
+
+<style>footer{border-top:1px solid var(--line);padding:22px 16px 28px;font-size:14px;color:var(--mut)}body.mus footer{display:none}</style>
+<dialog id="dnv" aria-labelledby="nvh"><h2 id="nvh" style="font-size:22px">Nova música</h2><form id="fnv" style="display:grid;gap:10px;margin-top:12px"><input id="nt" required maxlength="80" placeholder="Nome da música" aria-label="Nome da música"><input id="na" maxlength="80" placeholder="Artista" aria-label="Artista"><button style="background:var(--fill);border-color:var(--fill);color:#fff">Criar e colar cifra</button><button type="button" id="nx">Cancelar</button></form></dialog>
+<footer>Desenvolvido por <b>Guilherme dos Santos Braz</b><br>Técnico de processos e estudante de engenharia mecânica<br><a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></footer>
+
+<script>
+{
+const C='https://www.cifras.com.br/cifra/',EH='Engenheiros do Hawaii';
+// t título, a artista, d duração, k tom das formas, c capo, u fonte, b bpm, r ritmo, x acordes
+const S=[
+{id:'pose',t:'Pose',a:EH+' e Clara Gessinger',d:172,k:'F#',u:C+'engenheiros-do-hawaii/pose',x:`[Intro]
+F# E B F#
+E B A E (2x)
+[Verso]
+F# E B (3x)
+C# B
+F# E B
+F# E B A E
+[Refrão]
+C# B D#m C#
+B D#m C#
+F# E B (4x)
+[Final]
+F# E B (4x)
+A E F#`},
+{id:'lagrimas',t:'Lágrimas e Chuva',a:'Kid Abelha',d:254,k:'Em',u:C+'kid-abelha/lagrimas-e-chuva',x:`[Intro]
+C D Em (2x)
+[Verso]
+Em C
+Em C D
+C D Em (3x)
+C D C
+[Ponte]
+D C D B7
+C D Em
+[Refrão]
+C D Em (3x)
+C D C
+[Final]
+C D Em`},
+{id:'stone',t:'Like a Stone',a:'Audioslave',d:293,k:'Em',c:3,u:'https://www.cifraclub.com.br/audioslave/like-stone/',x:`[Intro]
+Em D Bm7(11) C
+[Verso]
+Em D Bm7(11) C
+[Refrão]
+Em Em/F# G
+D/F# Em (2x)
+C Em D/F# Em
+C Em B7
+[Ponte]
+C G B7
+C Cm7 A B7 Em
+C G B7
+C Cm7 A B7
+[Solo]
+Em Em/F# G
+D/F# Em (2x)
+C Em D/F# Em
+C Em B7
+[Final]
+C`},
+{id:'bolero',t:'Refrão de Bolero',a:EH,d:202,k:'Bm',b:80,r:'D--- D--U -UD- D-DU',u:C+'engenheiros-do-hawaii/refrao-de-bolero',x:`[Intro]
+Bm F#m G A
+[Verso]
+Bm F#m
+G E/G#
+A A#º (4x)
+[Refrão]
+Bm F#m G A (4x)
+[Passagem]
+B9 G7+ A (2x)
+[Solo]
+Bm A/C# D E5 (4x)
+F#7
+[Final]
+Bm G (3x)
+Bm`},
+{id:'erros',t:'Primeiros Erros (Chove)',a:'Capital Inicial',d:332,k:'D',b:120,r:'D--- D--U -UD- D-DU',u:C+'capital-inicial/primeiros-erros',x:`[Intro]
+D9 A/C# G/B (2x)
+[Verso]
+D D9
+Bm
+A7
+D D9
+Bm
+G
+[Refrão]
+G G/D (2x)
+Em Em7 (2x)
+[Passagem]
+D A/C# G/B (2x)
+[Verso 2]
+D D9
+Bm
+G
+[Final]
+D9 A/C# G/B (2x)
+D`},
+{id:'simetria',t:'Perfeita Simetria',a:EH,d:214,k:'F',u:C+'engenheiros-do-hawaii/perfeita-simetria',x:`[Intro]
+Dm G
+Bb C Dm
+[Verso]
+F C/E Bb (2x)
+F C
+Bb C
+F C
+Bb C (2x)
+[Refrão]
+Dm G
+Bb C Dm (3x)
+[Final]
+Bb
+Dm G
+Bb C Dm`},
+{id:'preco',t:'O Preço',a:EH,d:214,k:'E',u:C+'engenheiros-do-hawaii/o-preco',x:`[Intro]
+G#
+[Verso]
+A B C#m (2x)
+G# F#m B
+A B C#m (2x)
+G# F#m B
+[Refrão]
+E F#m
+G#m B (2x)
+C#m B A
+F#m B
+[Solo]
+A B (4x)
+[Final]
+E F#m G#m (2x)
+C#m B A
+F#m B
+B A G#
+A G# F# E`},
+{id:'papa',t:'O Papa é Pop',a:EH,d:205,k:'F',u:C+'engenheiros-do-hawaii/o-papa-e-pop',x:`[Intro]
+Dm G
+Bb C Dm
+[Verso]
+F C/E Bb (2x)
+F C
+Bb C
+F C
+Bb C Bb
+[Refrão]
+Dm G
+Bb C Dm (3x)
+[Solo]
+Dm G
+Bb C Dm
+[Final]
+Bb
+Dm`},
+{id:'epitafio',t:'Epitáfio',a:'Titãs',d:175,k:'G',b:111,u:C+'titas/epitafio',x:`[Intro]
+G D/F# Em G7
+C Cm G
+[Verso]
+G D/F# Em G7
+C Cm G
+C Cm G E7
+A7 D7
+C Cm G E7
+Cm G
+[Refrão]
+G Am7
+Cm G (2x)
+[Final]
+G Am7
+Cm G
+D/F# Em G7
+C Cm G`},
+{id:'resposta',t:'Resposta',a:'Skank',d:243,k:'G',b:71,r:'D--- D--U -UD- DUDU',u:C+'skank/resposta',x:`[Verso]
+G G5+
+C9 Eb (2x)
+Em Em7M
+C G
+[Verso 2]
+G G5+
+C9 Eb (2x)
+Em Em7M C
+Em7 Em7M C
+[Refrão]
+G Am
+C G
+Am C
+Cm G
+C G C`},
+{id:'astronauta',t:'O Astronauta de Mármore',a:'Nenhum de Nós',d:195,k:'D',c:3,b:102,r:'D- DU D- DU D- DU DU DU',u:C+'nenhum-de-nos/o-astronauta-de-marmore',x:`[Intro]
+G D
+[Verso]
+Em D
+A A7
+D F G
+Em D
+A A7
+F# E
+[Pré-refrão]
+D Bm
+F#m A7 (2x)
+[Refrão]
+G D B7
+Em A7
+G D A
+D G D A`},
+{id:'3x4',t:'3x4',a:EH,d:189,k:'E',u:C+'engenheiros-do-hawaii/3x4',x:`[Intro]
+E B5(9) C#m (2x)
+[Verso]
+E G#
+A5(9) A#º (2x)
+E B5(9) C#m
+[Refrão]
+A5(9) B5(9) C#m (2x)
+F#m G#
+E B5(9) C#m (2x)`},
+{id:'sutil',t:'Sutilmente',a:'Skank',d:242,k:'D',c:4,b:100,r:'D-D- D-DU -U-U -UDU',u:C+'skank/sutilmente',x:`[Intro]
+D D4 D D9
+A9 A A9 A (2x)
+[Verso]
+D A
+D A
+G D A
+[Verso 2]
+D A
+D A
+G Bm
+G
+[Ponte]
+D/F# A G
+D/F# A
+[Refrão]
+D G
+D/F# A7sus4
+D G
+D/F# G/B A7sus4`},
+{id:'andei',t:'Por Onde Andei',a:'Nando Reis',d:251,k:'C',b:70,r:'D--- D--U -UD- DUDU',u:C+'nando-reis/por-onde-andei',x:`[Verso]
+C G
+Dm F (4x)
+[Refrão]
+C G
+Bb F (2x)
+[Vocal]
+C G Dm F (2x)`},
+{id:'fugir',t:'Vamos Fugir',a:'Skank',d:240,k:'A',b:138,r:'D- DU -U DU',u:C+'skank/vamos-fugir',x:`[Intro]
+F#m E
+[Refrão]
+A E
+F#m D
+E F#m (2x)
+[Verso]
+A E
+D (4x)
+F#m E (2x)
+[Final]
+D E F#m (4x)`},
+{id:'aonde',t:'Aonde Quer Que Eu Vá',a:'Os Paralamas do Sucesso',d:257,k:'C',u:C+'paralamas-do-sucesso/aonde-quer-que-eu-va',x:`[Verso]
+Am7 C (4x)
+[Refrão]
+F9 Dm
+C G/B Am7 (2x)
+[Ponte]
+D
+Bm F#m
+G D (2x)
+Bm F#m
+G F E
+[Final]
+F9 Dm
+C G/B Am7 (5x)`},
+{id:'quixote',t:'Dom Quixote',a:EH,d:209,k:'A',u:C+'engenheiros-do-hawaii/dom-quixote',x:`[Intro]
+A E/A
+A D7M (2x)
+[Verso]
+A7M D7M (6x)
+Bm D
+[Refrão]
+A7M C#7
+F#m F#m/E D (2x)
+Bm E
+[Ponte]
+F#m D
+F#m F#m/E D7M
+Bm D
+Bm E
+[Refrão final]
+A C#7
+F#m F#m/E D (2x)
+Bm E
+[Final]
+A7M D7M (2x)`},
+{id:'fim',t:'Até o Fim',a:EH,d:218,k:'G',u:C+'engenheiros-do-hawaii/ate-o-fim',x:`[Intro]
+G Em Bm D
+[Verso]
+G Em7 Bm D (2x)
+G Em
+A C
+G Em Bm D
+[Refrão]
+C D (3x)
+Em
+C D (3x)
+Em7
+C D
+[Passagem]
+G Em7 Bm D (2x)
+[Solo]
+G D G (3x)
+[Final]
+G Em7 Bm D (2x)`},
+{id:'porvoce',t:'Por Você',a:'Barão Vermelho',d:212,k:'E',u:C+'barao-vermelho/por-voce',x:`[Intro]
+E A (3x)
+[Verso]
+E A
+E E7
+D C D
+E A
+E E7
+D C D
+E
+[Pré-refrão]
+C#m A
+C#m B (2x)
+A E
+[Refrão]
+A B E
+B A
+B4 A/C# B/D#
+E A
+[Passagem]
+E A (4x)
+[Solo]
+C#m A
+C#m B (2x)`},
+{id:'highway',t:'Infinita Highway',a:EH,d:258,k:'A',u:C+'engenheiros-do-hawaii/infinita-highway',x:`[Intro]
+A5 C#5 D5 E5
+[Verso]
+A5 C#5
+E5 (4x)
+[Refrão]
+D5 E5
+F#m (2x)
+D5 E5
+A C#m/G# F#5
+D5 E
+A5 C#5 D5 E5
+[Parte 3]
+A5 C#5 D5 E5 (5x)
+[Solo]
+D E F#m (2x)
+D E
+A C#m F#m
+D E
+[Final]
+D5 E5 F#m (2x)
+D5 E5
+A5 B5 C#5 D5 E5
+A5 D5 A5 E5 (2x)
+A D A E (4x)
+A`}];
+
+/* músicas acrescentadas: p = playlists (c Cantar, t TG Mix), m = acordes de memória */
+S.push(
+{"id": "acimasol", "t": "Acima do Sol", "a": "Skank", "d": 312, "k": "Am", "p": "ct", "x": "[Intro]\nAm Am7 G\n[Verso]\nAm G (2x)\nAm C G\n[Verso 2]\nAm G (3x)\nAm C G\n[Verso 3]\nAm G (2x)\nAm C G\n[Final]\nAm G (3x)\nAm C G", "u": "https://www.cifras.com.br/cifra/skank/acima-do-sol", "b": 92, "r": "D--U -UD- -U-U DUDU"},
+{"id": "voudeixar", "t": "Vou Deixar", "a": "Skank", "d": 273, "k": "D", "p": "ct", "x": "[Verso]\nD F# G Gm (2x)\n[Refrão]\nD Bm G A (3x)\nA\n[Ponte]\nEm7 A (2x)\nEm7 F#m\nG F#m\nEm7 F#m\nA\n[Solo]\nD F# G Gm (2x)\nD Bm G A (4x)\n[Final]\nD Bm G A (7x)", "u": "https://www.cifras.com.br/cifra/skank/vou-deixar", "b": 136, "r": "D- D- DU DU"},
+{"id": "maneira", "t": "À Sua Maneira (De Música Ligeira)", "a": "Capital Inicial", "d": 301, "k": "Bm", "p": "c", "x": "[Intro]\nBm G D A (4x)\n[Verso]\nBm G D A (8x)\n[Refrão]\nBm G D A (4x)\n[Final]\nBm G D A (4x)", "u": "https://www.cifras.com.br/cifra/capital-inicial/a-sua-maneira", "b": 106, "r": "D--- D-DU DUD- D-DU"},
+{"id": "poema", "t": "Poema", "a": "Ney Matogrosso", "d": 262, "k": "C", "p": "ct", "x": "[Intro]\nC G Dm F\n[Verso]\nC9 G\nDm7 F7 (2x)\nAm Am/G F7 (2x)\nG\n[Verso 2]\nC9 G\nDm7 F7 (2x)\nC9 G Dm7 F7+\n[Ponte]\nF G\nAm D (2x)\nF G\nC", "u": "https://www.cifras.com.br/cifra/ney-matogrosso/poema", "b": 62, "r": "D--- DUDU D--- DUDU"},
+{"id": "vilarejo", "t": "Vilarejo", "a": "Marisa Monte", "d": 209, "k": "D", "p": "c", "x": "[Verso]\nEm7 A7\nD (4x)\n[Refrão]\nF#m7(9) B(13)\nE7M E6 (3x)\nBm7 Edim (4x)\n[Final]\nBm7 Edim (2x)\nBm7", "u": "https://www.cifras.com.br/cifra/marisa-monte/vilarejo", "b": 135, "r": "D- -U -U D- -U -U"},
+{"id": "estante", "t": "Na Sua Estante", "a": "Pitty", "d": 222, "k": "D", "p": "c", "x": "[Intro]\nD5 D5/B\n[Verso]\nD5 D5/B (4x)\nA5\n[Refrão]\nG5 A5\nD5 Bm\nG5 A5\nBm (2x)\n[Verso 2]\nD5 D5/B\nD5/G D5/B\nD5 D5/B\nA5\n[Final]\nG5 A5 Bm\nG5 G Bm\nG5 A5 Bm D\nG5 A5 B5", "u": "https://www.cifras.com.br/cifra/pitty/na-sua-estante", "b": 106},
+{"id": "chip", "t": "Admirável Chip Novo", "a": "Pitty", "d": 191, "k": "Dm", "p": "c", "x": "[Verso]\nDm\nF Em A7 (2x)\nDm\nF Em\nDm\n[Refrão]\nDm F E (4x)\nG\n[Final]\nDm", "u": "https://www.cifras.com.br/cifra/pitty/admiravel-chip-novo"},
+{"id": "meadora", "t": "Me Adora", "a": "Pitty", "d": 271, "k": "B", "p": "c", "x": "[Intro]\nB E (2x)\nC#m F#\n[Verso]\nB G#m\nE F# (2x)\nE B\nE F#\n[Refrão]\nB E (2x)\nC#m F# (2x)", "u": "https://www.cifras.com.br/cifra/pitty/me-adora"},
+{"id": "comoquero", "t": "Como Eu Quero", "a": "Kid Abelha", "d": 183, "k": "C", "p": "ct", "x": "[Intro]\nDm F C G\nDm F F7M\n[Verso]\nC G\nAm F (2x)\n[Refrão]\nAm7 Em F7M\n[Verso 2]\nDm F C G\nDm F F7M\n[Refrão final]\nAm7 Em F7M", "u": "https://www.cifras.com.br/cifra/kid-abelha/como-eu-quero", "b": 122, "r": "D- DU -U DU"},
+{"id": "giz", "t": "Chão de Giz", "a": "Zé Ramalho", "d": 271, "k": "G", "p": "ct", "x": "[Intro]\nG D/F# Em C\nD D4 D D9 (2x)\n[Verso]\nG D/F# Em\nC D\nG G9/F# Em (2x)\n[Refrão]\nAm D (4x)\nD4 D D9\n[Final]\nG D/F# Em C\nD D4 D D9\nG C9 G", "u": "https://www.cifras.com.br/cifra/ze-ramalho/chao-de-giz", "b": 140, "r": "DU DU DU"},
+{"id": "anunciacao", "t": "Anunciação", "a": "Alceu Valença", "d": 288, "k": "G", "p": "ct", "x": "[Verso]\nG Am\nC G (2x)\n[Refrão]\nG Em\nF C G\n[Verso 2]\nAm\nC G (2x)", "u": "https://www.cifras.com.br/cifra/alceu-valenca/anunciacao", "b": 100, "r": "D--D --U- D--D --U-"},
+{"id": "belle", "t": "La Belle de Jour", "a": "Alceu Valença", "d": 268, "k": "C", "p": "ct", "x": "[Verso]\nC Em (2x)\nAm Em\nF G\nC\n[Parte 2]\nAm Em (3x)\nF Em\nF G\nC", "u": "https://www.cifras.com.br/cifra/alceu-valenca/la-belle-de-jour"},
+{"id": "gostava", "t": "Gostava Tanto de Você", "a": "Tim Maia", "d": 256, "k": "A", "p": "c", "x": "[Intro]\nA7M E4(7/9) (2x)\n[Verso]\nA7M Bm7\nC#m7 Bm7 E (2x)\nA7M E4(7/9)\n[Refrão]\nA7M Bm7 E (2x)\nA7M E4(7/9)\n[Final]\nE4(7/9) A7M (8x)", "u": "https://www.cifras.com.br/cifra/tim-maia/gostava-tanto-de-voce", "b": 90, "r": "D--U DUDU -UD- DUDU"},
+{"id": "anna", "t": "Anna Júlia", "a": "Los Hermanos", "d": 212, "k": "E", "p": "c", "x": "[Intro]\nE C#m\n[Verso]\nE C#m G#m\nA B (4x)\n[Pré-refrão]\nC#m G#m\nA B\n[Refrão]\nE A B (2x)\n[Ponte]\nC#m G#m\nA E (3x)\nC#m G#m\nA B\n[Final]\nE A B (4x)\nE", "u": "https://www.cifras.com.br/cifra/los-hermanos/anna-julia", "b": 148, "r": "D--- D-U- --U- D-U-"},
+{"id": "gigantes", "t": "Terra de Gigantes", "a": "Engenheiros do Hawaii", "d": 235, "k": "E", "p": "c", "x": "[Intro]\nE B/D# C#m G#/C\nA E/G# A B\n[Verso]\nE B/D# C#m G#/C\nA E/G# A B (4x)\n[Refrão]\nF#11 E (2x)\nF#11 A9 B9\nE9 C# E9 C#", "u": "https://www.cifras.com.br/cifra/engenheiros-do-hawaii/terra-de-gigantes", "b": 98, "r": "D--- D--U -UD- DUDU"},
+{"id": "minuto", "t": "Um Minuto para o Fim do Mundo", "a": "CPM 22", "d": 198, "k": "Am", "p": "ct", "x": "[Intro]\nAm C G F\n[Verso]\nAm C G F (3x)\n[Verso 2]\nAm F C G (4x)\n[Refrão]\nC G F C (3x)\n[Passagem]\nC G Am F (2x)\n[Final]\nC G Am F (2x)\nC", "u": "https://www.cifras.com.br/cifra/cpm-22/um-minuto-para-o-fim-do-mundo"},
+{"id": "borboletas", "t": "Borboletas", "a": "Victor & Leo", "d": 192, "k": "Bm", "p": "ct", "x": "[Intro]\nBm D Bm A D\nBm G A Bm\n[Verso]\nBm D\nA Bm (2x)\n[Pré-refrão]\nEm G\nD A\nEm G\nA Bm\n[Refrão]\nG D\nA Bm (4x)\n[Solo]\nBm D A F#\nG A Bm", "u": "https://www.cifras.com.br/cifra/victor-e-leo/borboletas", "b": 138, "r": "D- DU -U DU"},
+{"id": "veneno", "t": "Menina Veneno", "a": "Ritchie", "d": 281, "k": "Am", "p": "ct", "x": "[Intro]\nF G Am\nF G Em\n[Verso]\nF G Am\nF G Em\nF G Am (2x)\n[Refrão]\nBb F C G\nDm Am G\n[Final]\nF G Am (2x)", "u": "https://www.cifras.com.br/cifra/ritchie/menina-veneno"},
+{"id": "aindabem", "t": "Ainda Bem", "a": "Marisa Monte", "d": 215, "k": "Dm", "p": "c", "x": "[Verso]\nDm Bb\nC Dm\nA7 (2x)\n[Refrão]\nGm A7 (2x)\nDm Bb\nC Dm\nA7", "u": "https://www.cifras.com.br/cifra/marisa-monte/ainda-bem", "b": 125, "r": "D- U- -U D-"},
+{"id": "asabranca", "t": "Asa Branca", "a": "Luiz Gonzaga e Fagner", "d": 207, "k": "G", "p": "t", "x": "[Verso]\nG C\nG D7\nG\n[Refrão]\nG7 C\nD7 G", "m": 1},
+{"id": "lastkiss", "t": "Last Kiss", "a": "Pearl Jam", "d": 195, "k": "G", "p": "c", "x": "[Música toda]\nG Em C D", "m": 1},
+{"id": "zombie", "t": "Zombie", "a": "Bad Wolves", "d": 254, "k": "Em", "p": "c", "x": "[Música toda]\nEm C G D/F#", "m": 1},
+{"id": "lethergo", "t": "Let Her Go", "a": "Passenger", "d": 252, "k": "C", "p": "c", "x": "[Refrão]\nF C\nG Am\nF C G\n[Verso]\nAm F\nG Em\nAm F G", "c": 7, "m": 1},
+{"id": "yellow", "t": "Yellow", "a": "Coldplay", "d": 266, "k": "A", "p": "c", "x": "[Verso]\nA E D\n[Refrão]\nD F#m E (3x)\nD\n[Final]\nA E D A", "c": 2, "m": 1},
+{"id": "try", "t": "Try", "a": "P!nk", "d": 247, "k": "Bm", "p": "c", "x": "[Música toda]\nBm G D A", "m": 1},
+{"id": "whatsup", "t": "What's Up?", "a": "4 Non Blondes", "d": 295, "k": "A", "p": "t", "x": "[Música toda]\nA Bm D A", "m": 1},
+{"id": "creep", "t": "Creep", "a": "Radiohead", "d": 238, "k": "G", "p": "t", "x": "[Música toda]\nG B C Cm", "m": 1},
+{"id": "birds", "t": "Three Little Birds", "a": "Bob Marley & The Wailers", "d": 180, "k": "A", "p": "t", "x": "[Refrão]\nA\nD A (2x)\n[Verso]\nA E\nA D\nA E\nD A", "m": 1},
+{"id": "californication", "t": "Californication", "a": "Red Hot Chili Peppers", "d": 329, "k": "Am", "p": "t", "x": "[Verso]\nAm F\n[Pré-refrão]\nC G F Dm\n[Refrão]\nC G Dm (2x)", "m": 1},
+{"id": "otherside", "t": "Otherside", "a": "Red Hot Chili Peppers", "d": 255, "k": "Am", "p": "t", "x": "[Refrão]\nAm F C G\n[Verso]\nAm Em", "m": 1},
+{"id": "nothing", "t": "Nothing Else Matters", "a": "Metallica", "d": 388, "k": "Em", "p": "t", "x": "[Intro]\nEm\n[Verso]\nEm D C (3x)\nG B7 Em\n[Refrão]\nC A\nD", "m": 1},
+{"id": "hell", "t": "Highway to Hell", "a": "AC/DC", "d": 208, "k": "A", "p": "t", "x": "[Riff e verso]\nA D/F# G\nD/F# G\nD/F# A\n[Pré-refrão]\nE\n[Refrão]\nA D/A G D/F# A", "m": 1},
+{"id": "teen", "t": "Smells Like Teen Spirit", "a": "Nirvana", "d": 301, "k": "Fm", "p": "t", "x": "[Música toda]\nF5 Bb5 Ab5 Db5", "m": 1},
+{"id": "diamonds", "t": "Diamonds", "a": "Rihanna", "d": 225, "k": "Bm", "p": "t", "x": "[Música toda]\nG Bm A F#m", "m": 1},
+{"id": "clint", "t": "Clint Eastwood", "a": "Gorillaz", "d": 340, "k": "Ebm", "p": "t", "x": "[Música toda]\nEbm B Bbm", "m": 1},
+{"id": "p-dormi-na-praca", "t": "Dormi na Praça", "a": "Bruno & Marrone", "d": 162, "p": "t", "x": "[Intro]\nE E4 E\n[Verso]\nE G#m C#m\nA G# C#m C#m/B\nA G# C#m B A\nE B E B7\n[Refrão]\nE B\nA E B7\nE B\nA E B7 E", "k": "E", "u": "https://www.cifras.com.br/cifra/bruno-e-marrone/dormi-na-praca", "b": 78, "r": "D--- D-DU DUD- DUDU"},
+{"id": "p-voce-vai-ver", "t": "Você Vai Ver", "a": "Zezé Di Camargo & Luciano", "d": 238, "p": "t", "x": "[Intro]\nC Dm A Bb\nF C F C\n[Verso]\nF C/E Dm Dm/C Bb\nAm Gm Gm/F C/E\nA7 Dm\nBb F\nC F C7\n[Refrão]\nF C/E Dm\nF7 Bb\nF/A C\nF C/E Dm\nF7 Bb F/A C\nF\n[Solo]\nF C Dm A Bb\nF C F C7\n[Final]\nBb F/A Gm C F F7\nBb F/A Gm C F", "k": "F", "u": "https://www.cifras.com.br/cifra/zeze-di-camargo-e-luciano/voce-vai-ver", "b": 131, "r": "D- DU -U D-"},
+{"id": "p-peao-todo-tatuado", "t": "Peão Todo Tatuado", "a": "Jeninho e Mariana Fagundes", "d": 133, "p": "t", "x": "[Verso]\nEm\nAm B7 (4x)\n[Refrão]\nEm\nAm B7 (4x)\n[Final]\nAm B7 Em (3x)\nAm B7", "k": "Em", "u": "https://www.cifras.com.br/cifra/mariana-fagundes/peao-todo-tatuado-part-jeninho"},
+{"id": "p-nao-aprendi-a-dizer-adeus", "t": "Não Aprendi a Dizer Adeus", "a": "Leandro & Leonardo", "d": 187, "p": "t", "x": "[Intro]\nD A E7 A D A\n[Verso]\nA D E7 A\nA7 D A E7 A\n[Refrão]\nA7 D E7\nC#m F#m\nBm7 E7 A (2x)", "k": "A", "u": "https://www.cifras.com.br/cifra/leandro-e-leonardo/nao-aprendi-dizer-adeus"},
+{"id": "p-ela-e-demais", "t": "Ela é Demais", "a": "Rick & Renner", "d": 216, "p": "t", "x": "[Intro]\nG Em C D\n[Verso]\nG Em\nC D (2x)\nG Em C\nD\nG Em\nC D\n[Refrão]\nG Em C\nD G (2x)\n[Passagem]\nG Em\nC D (2x)\nG Em C\nD (2x)", "k": "G", "u": "https://www.cifras.com.br/cifra/rick-e-renner/ela-e-demais"},
+{"id": "p-numa-sala-de-reboco", "t": "Numa Sala de Reboco", "a": "Luiz Gonzaga", "d": 138, "p": "t", "x": "[Refrão]\nEm B7\nF#m7(b5) B7 Em (2x)\n[Verso]\nA D G (2x)\nA B Em\nD C B7 Em\n[Final]\nEm B7", "k": "Em", "u": "https://www.cifras.com.br/cifra/luiz-gonzaga/numa-sala-de-reboco"},
+{"id": "p-pagode-russo", "t": "Pagode Russo", "a": "Luiz Gonzaga", "d": 131, "p": "t", "x": "[Abertura]\nGm Cm (2x)\nGm D Gm\n[Verso]\nCm Gm\nD Gm (2x)\n[Refrão]\nCm Bb Am Gm\nD Gm\nCm Gm\nD Gm", "k": "Gm", "u": "https://www.cifras.com.br/cifra/luiz-gonzaga/pagode-russo"},
+{"id": "p-colo-de-menina", "t": "Colo de Menina", "a": "Rastapé", "d": 204, "p": "t", "x": "[Intro]\nD A7 Bm A G\nD A7 Bm G A7\n[Verso]\nD A7 Bm\nG A7\n[Refrão]\nD A7 Bm G\nA7 D\nA7 Bm\nG A7 D\n[Ponte]\nF#m Bm\nG A7 D (2x)\nA7 Bm\nG A7 D", "k": "D", "u": "https://www.cifras.com.br/cifra/rastape/colo-de-menina", "b": 72},
+{"id": "p-sapatilha-37", "t": "Sapatilha 37", "a": "Guentaê!", "d": 184, "p": "t", "x": "[Intro]\nF C Gm Bb C F C\n[Verso]\nF C F\nC Dm C F\nF F# G\nG C\nBb C F\nG C\nC F C\n[Final]\nGm Bb C F C (2x)", "k": "F", "u": "https://www.cifras.com.br/cifra/guentae/sapatilha-37"},
+{"id": "p-tropicana-morena-tropicana", "t": "Tropicana (Morena Tropicana)", "a": "Alceu Valença", "d": 233, "p": "t", "x": ""},
+{"id": "p-eu-so-quero-um-xodo", "t": "Eu Só Quero um Xodó", "a": "Dominguinhos", "d": 192, "p": "t", "x": "[Verso]\nF Dm Am\nGm C F C7\nF Dm Am\nGm C F\n[Refrão]\nCm F\nCm G\nDm G (2x)\nBb C F", "k": "F", "u": "https://www.cifras.com.br/cifra/dominguinhos/eu-so-quero-um-xodo"},
+{"id": "p-lanterna-dos-afogados", "t": "Lanterna dos Afogados", "a": "Os Paralamas do Sucesso", "d": 189, "p": "t", "x": "[Intro]\nC Bm/C Bm Em\nF9 (2x)\n[Verso]\nC D/C\nBm Em7\nF\n[Refrão]\nC5 D/C\nB5 E5\nF\n[Passagem]\nC D/C (2x)\nBm C9 F\n[Final]\nC D/C\nBm Em7\nC", "k": "C", "u": "https://www.cifras.com.br/cifra/paralamas-do-sucesso/lanterna-dos-afogados"},
+{"id": "p-pra-ser-sincero", "t": "Pra Ser Sincero", "a": "Engenheiros do Hawaii", "d": 191, "p": "t", "x": "[Intro]\nD G A\nBm G A (2x)\n[Verso]\nD\nG A Bm\nG A (2x)\nBm G A\n[Verso 2]\nD\nG A Bm (2x)\nG A D\n[Refrão]\nBm A Bm (2x)\nBm A G\nF#m Em F# E", "k": "D", "u": "https://www.cifras.com.br/cifra/engenheiros-do-hawaii/pra-ser-sincero"},
+{"id": "p-jackie-tequila", "t": "Jackie Tequila", "a": "Skank", "d": 250, "p": "ct", "x": "[Música toda]\nC F", "k": "C", "u": "https://www.cifras.com.br/cifra/skank/jackie-tequila", "b": 74, "r": "DU DU DU DU"},
+{"id": "p-i-saw-you-saying", "t": "I Saw You Saying", "a": "Raimundos", "d": 204, "p": "t", "x": "[Intro]\nBm D A\nE A\n[Verso]\nA F#m (2x)\nC#m D\nBm E\n[Refrão]\nA F#m (2x)\nBm D (2x)\n[Solo]\nF#m C#m F#m A\nF#m Bm D E\n[Final]\nA F#m (4x)\nBm D (3x)\nA F#m D E\nA A6", "k": "A", "u": "https://www.cifras.com.br/cifra/raimundos/i-saw-you-saying"},
+{"id": "p-a-mais-pedida", "t": "A Mais Pedida", "a": "Raimundos e Érika Martins", "d": 233, "p": "ct", "x": "[Intro]\nC5 G5 A5 (3x)\nD5\n[Verso]\nC5 (2x)\nF5 D5 A5\nC5 (2x)\nF5 A5\nG5 C5\nD5\nF5 A5\nD5 G5\n[Refrão]\nC5 F5\nC5 F5 D5\nG5 C5\nF5 C5\nF5 D5\nG5 C5\n[Verso 2]\nC5 (2x)\nF5 A5 C5 (2x)\nD5 A5 C5 (2x)\nD5\n[Solo]\nC5 D5 F5 A5\nD5 G5\n[Final]\nD5 G5\nC5 G5 A5 (3x)\nD5", "k": "C", "u": "https://www.cifras.com.br/cifra/raimundos/a-mais-pedida"},
+{"id": "p-moca-bonita", "t": "Moça Bonita", "a": "Alceu Valença e Geraldo Azevedo", "d": 152, "p": "t", "x": "[Intro]\nF Em7(b5) A7 Dm Dm/C\nBb C F A7 Dm F7\nBb Bº C Bb F\n[Música toda]\nEm7(b5) A7\nDm Dm/C\nBb C F A7/E\nDm Dm/C\nBb Bº C Bb F", "k": "F", "u": "https://www.cifras.com.br/cifra/geraldo-azevedo/moca-bonita"},
+{"id": "p-na-linha-do-tempo", "t": "Na Linha do Tempo", "a": "Victor & Leo", "d": 227, "p": "t", "x": "[Intro]\nD A Bm G\n[Verso]\nG D A Bm\nG D\nA Bm G D\n[Pré-refrão]\nD A Bm\nG D\nE G A\n[Refrão]\nD A\nBm\nG A D (2x)", "k": "D", "u": "https://www.cifras.com.br/cifra/victor-e-leo/na-linha-do-tempo", "b": 86, "r": "D--- D-DU DUD- DUDU", "n": "A fonte não separa as seções dessa."},
+{"id": "p-final-masquerade", "t": "Final Masquerade", "a": "Linkin Park", "d": 217, "p": "t", "x": "[Verso]\nBm D (2x)\nG D A\n[Refrão]\nG D\nA Bm (2x)\n[Ponte]\nG D (2x)\nA Bm\n[Final]\nG D\nA Bm\nG D\nA G", "k": "Bm", "u": "https://www.cifras.com.br/cifra/linkin-park/final-masquerade", "c": 1},
+{"id": "p-in-the-end", "t": "In the End", "a": "Linkin Park", "d": 216, "p": "t", "x": "[Intro e verso]\nEm D C D\n[Pré-refrão]\nEm G5 D5\n[Refrão]\nE5 G5 D5 C5\n[Ponte]\nEm D C D (2x)\nE5 G5 D5 C5", "k": "Em", "u": "https://www.cifras.com.br/cifra/linkin-park/in-the-end"},
+{"id": "p-carry-on-wayward-son", "t": "Carry on Wayward Son", "a": "Kansas", "d": 323, "p": "t", "x": "[Refrão]\nAm C G (3x)\nAm\n[Verso]\nAm G F G (2x)\nDm C Bb C\nDm C G", "k": "Am", "u": "https://www.cifras.com.br/cifra/kansas/carry-on-wayward-son", "b": 126, "r": "D- DU D- DU"},
+{"id": "p-poker-face", "t": "Poker Face", "a": "Lady Gaga", "d": 237, "p": "t", "x": "[Verso]\nAm G (2x)\n[Refrão]\nGm7 Bb F (2x)\n[Ponte]\nAm", "k": "Am", "u": "https://www.cifras.com.br/cifra/lady-gaga/poker-face", "b": 119, "r": "DU DU DU DU", "m": 1, "n": "Verso e refrão parecem estar em tons diferentes na fonte."},
+{"id": "p-bad-romance", "t": "Bad Romance", "a": "Lady Gaga", "d": 294, "p": "t", "x": "[Abertura]\nF G Am C\n[Intro]\nAm C (3x)\nAm G\n[Verso]\nAm C F\nAm C G\nAm C (2x)\nAm\n[Refrão]\nF G\nAm C\nF G\nEm Am\nF G\nAm C", "k": "Am", "u": "https://www.cifras.com.br/cifra/lady-gaga/bad-romance", "b": 119, "r": "D- D- D- DU"},
+{"id": "p-one-last-breath", "t": "One Last Breath", "a": "Creed", "d": 238, "p": "t", "x": "[Intro e verso]\nD A Bm G\n[Refrão]\nD F# Bm G (2x)\nD A Bm G (3x)\n[Ponte]\nEm G\nD A Bm G (2x)\n[Final]\nD F# Bm G\nD A Bm G\nD", "k": "D", "u": "https://www.cifras.com.br/cifra/creed/one-last-breath", "b": 63, "r": "D--- D--U DUD- --DU"},
+{"id": "p-umbrella", "t": "Umbrella", "a": "Rihanna e JAŸ-Z", "d": 275, "p": "t", "x": "[Verso]\nAm7 C/G\nG9 F7M(9)\n[Refrão]\nF C\nEm7 E7/G#\nAm C/G F\n[Ponte]\nBb F\nC G\nF/A Bb\nF E7/G#\n[Final]\nF C\nE7/G# Am (2x)\nF C G Am", "k": "Am", "u": "https://www.cifras.com.br/cifra/rihanna/umbrella", "b": 87, "r": "D--- D--U -UD- D-DU"},
+{"id": "p-back-in-black", "t": "Back in Black", "a": "AC/DC", "d": 256, "p": "t", "x": "[Intro e verso]\nE5 D5 A5\n[Refrão]\nA5 E5 B5 A5 B5 (2x)\nG5 D5 A5 G5 A5 (2x)\nG5 D5\n[Solo]\nE5 D5 A/C# E5 (2x)\nB5 E5 B5", "k": "E", "u": "https://www.cifras.com.br/cifra/acdc/back-in-black"},
+{"id": "p-numb", "t": "Numb", "a": "Linkin Park", "d": 187, "p": "t", "x": "[Intro]\nEm C G D (2x)\n[Verso]\nEm C\nG D (2x)\nC D\nEm G C D\n[Refrão]\nEm C\nG D (4x)\n[Pré-refrão 2]\nEm D/F# G Bm\n[Ponte]\nEm D/F# G\nG/B C D\nB\n[Final]\nEm C G D", "k": "Em", "u": "https://www.cifras.com.br/cifra/linkin-park/numb", "c": 2, "b": 110, "r": "D--U D-U- --U- D-U-"},
+{"id": "p-beggin", "t": "Beggin'", "a": "Måneskin", "d": 211, "p": "t", "x": "[Intro]\nBm\n[Refrão]\nBm Em7\nC#m F#7 (2x)\n[Verso]\nBm G\nC#m F#7\n[Verso 2]\nG C#m7\nF#7 Bm\n[Final]\nBm Em\nC#m F#7\nBm", "k": "Bm", "u": "https://www.cifras.com.br/cifra/maneskin/beggin", "b": 134, "r": "D--- D--U -UDU D---"},
+{"id": "p-deixa-acontecer", "t": "Deixa Acontecer", "a": "Grupo Revelação", "d": 260, "p": "t", "x": "[Refrão]\nD7 G7+\nF#7 Bm (2x)\nBbm Am\nAm D7 G7+\nF#7 Bm\nD7 C#m7(b5)\nF#7 Bm\n[Verso]\nD7 F#m7\nEm F#m7\nEm F#m7\nG7+ A7\nD6 F#m7\nEm G7+\nC#m7(b5) F#7\n[Parte 3]\nBm F#m7\nEm F#7 Bm\nA7/4 A7 D6\nC#m7(b5) F#7 Bm", "k": "Bm", "u": "https://www.cifras.com.br/cifra/grupo-revelacao/deixa-acontecer", "b": 89, "r": "DU-U D-U- D-UU DU-U"},
+{"id": "p-feel-good-inc", "t": "Feel Good Inc.", "a": "Gorillaz e De La Soul", "d": 222, "p": "t", "x": "[Refrão]\nEbm Bbm\nAbm Bbm", "k": "Ebm", "u": "https://www.cifras.com.br/cifra/gorillaz/feel-good-inc", "n": "Só o refrão tem acordes na fonte; o verso é riff de baixo."},
+{"id": "p-quero-chiclete", "t": "Quero Chiclete", "a": "Chiclete com Banana", "d": 211, "p": "t", "x": "[Intro]\nA G (2x)\n[Verso]\nA G A\nG A (2x)\n[Refrão]\nE D A (3x)\nB7 E7\nE D# D\nD A\nE D A (2x)\nB7 E7\n[Passagem]\nA7 D7(9)\nBm7 E7\n[Final]\nA D E", "k": "A", "u": "https://www.cifras.com.br/cifra/chiclete-com-banana/quero-chiclete"},
+{"id": "p-sonne", "t": "Sonne", "a": "Rammstein", "d": 272, "p": "t", "x": ""},
+{"id": "p-deus-e-eu-no-sertao", "t": "Deus e Eu no Sertão", "a": "Victor & Leo", "d": 221, "p": "t", "x": "[Intro]\nE C#m (2x)\n[Verso]\nE C#m (2x)\nA B E B\nE C#m (2x)\nA B E E7\n[Refrão]\nA B E E7\n[Pré-refrão]\nF#m B\nE C#m\nF#m B A\nE C#m (2x)\n[Final]\nA B E C#m\nA B E\nE C#m (4x)\nE", "k": "E", "u": "https://www.cifras.com.br/cifra/victor-e-leo/deus-e-eu-no-sertao"},
+{"id": "p-jeito-de-mato", "t": "Jeito de Mato", "a": "Paula Fernandes e Almir Sater", "d": 298, "p": "ct", "x": "[Intro]\nG Em7 C9 Am7 (2x)\nD4\n[Verso]\nG Em7 (2x)\nC Em/B\nAm7 C (2x)\n[Pré-refrão]\nG D4/F#\nEm7 C (2x)\n[Refrão]\nAm7 C\nEm7 D4/F#\nAm7 C\nEm7 D4\nAm7 C\n[Final]\nG Em7\nC Am7 (2x)\nD4\nG Em7 C\nAm7 G", "k": "G", "u": "https://www.cifras.com.br/cifra/paula-fernandes/jeito-de-mato", "c": 2},
+{"id": "p-mulher-de-fases", "t": "Mulher de Fases", "a": "Raimundos", "d": 213, "p": "t", "x": "[Intro]\nG C D\n[Verso]\nG D C\nEm Am C (2x)\nAm Em G\nC G D\n[Refrão]\nG C G D\nEm Am C (2x)\n[Passagem]\nG C D (3x)\n[Verso 2]\nEm Am\nC Em G\nC G D", "k": "G", "u": "https://www.cifras.com.br/cifra/raimundos/mulher-de-fases"},
+{"id": "p-malandragem", "t": "Malandragem", "a": "Cássia Eller", "d": 250, "p": "t", "x": "[Intro]\nDm\n[Verso]\nDm C\nGm Dm\nC Gm\nDm Bb\n[Pré-refrão]\nDm C\nGm Dm\nC Bb\n[Refrão]\nDm C\nF G (2x)\nBb C Dm (2x)\n[Verso 2]\nC Gm Dm\nG F C Dm\nBb Dm (2x)", "k": "Dm", "u": "https://www.cifras.com.br/cifra/cassia-eller/malandragem", "b": 141},
+{"id": "p-o-segundo-sol", "t": "O Segundo Sol", "a": "Cássia Eller", "d": 253, "p": "t", "x": "[Verso]\nG Dm Dm7\nF/A C9\nG Dm Dm7\nF9 F7M(9) C9\n[Parte 2]\nG G7 (2x)\nF C/E\nDm7 C9 Gm7\nF C/E\nDm7 C Bb9\nC9 Gm7\nF C/E\nDm7 C9\n[Refrão]\nF C (3x)\nF F7+ C/E\nC", "k": "C", "u": "https://www.cifras.com.br/cifra/cassia-eller/o-segundo-sol", "b": 82, "r": "D-D- DUDU -UDU DUDU"},
+{"id": "p-cowboy-fora-da-lei", "t": "Cowboy Fora da Lei", "a": "Raul Seixas", "d": 216, "p": "t", "x": "[Intro]\nC D/F# G/B Em\nC D/F# G (2x)\n[Verso]\nG Bm\nG Em D\nC D/F#\nG/B Em\nC D/F# G\n[Refrão]\nC D/F# G/B\nEm C\nD/F# G/B (2x)\nC D G\nEm C\nD G", "k": "G", "u": "https://www.cifras.com.br/cifra/raul-seixas/cowboy-fora-da-lei", "b": 173, "r": "D- D- DU DU"},
+{"id": "p-girassol", "t": "Girassol", "a": "Alceu Valença", "d": 181, "p": "ct", "x": ""},
+{"id": "p-avohai", "t": "Avôhai", "a": "Zé Ramalho", "d": 337, "p": "t", "x": "[Intro]\nEm G D\n[Verso]\nD G/B\nA/C# G\nA/C# D\n[Refrão]\nEm G D (2x)\n[Verso 2]\nD Am\nG Am (2x)\nD\n[Ponte]\nA G Bm\nA (2x)\nA G\n[Parte 3]\nD D# F\nG F D\nEm G D (2x)\n[Final]\nEm G D (4x)", "k": "Em", "u": "https://www.cifras.com.br/cifra/ze-ramalho/avohai", "b": 99, "r": "D-D- -UDU D-D- -UDU"},
+{"id": "p-e-preciso-saber-viver", "t": "É Preciso Saber Viver", "a": "Titãs", "d": 251, "p": "t", "x": "[Intro]\nD D7+ D7\nG Gm6\nD Bm\nE G A\n[Verso]\nD D7+ D7\nG Gm6\nD E A\n[Refrão]\nG D (3x)\nE A D\n[Verso 2]\nD D7+ D7\nG Gm6\nD Bm\nE G A7\n[Refrão final]\nG D (3x)\nBm7 G D\nBm E G A", "k": "D", "u": "https://www.cifras.com.br/cifra/titas/e-preciso-saber-viver"},
+{"id": "p-cuida-bem-dela", "t": "Cuida Bem Dela", "a": "Henrique & Juliano", "d": 200, "p": "t", "x": "[Intro]\nAm C G D\n[Verso]\nAm7 C\nG D (2x)\nAm7 C\nC G\n[Refrão]\nAm7 C\nG D (2x)\nAm7 C G", "k": "Am", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/cuida-bem-dela"},
+{"id": "p-na-hora-da-raiva", "t": "Na Hora da Raiva", "a": "Henrique & Juliano", "d": 174, "p": "t", "x": "[Verso]\nC G\nAm F (2x)\n[Refrão]\nC G\nAm F (3x)", "k": "C", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/na-hora-da-raiva"},
+{"id": "p-os-anjos-cantam", "t": "Os Anjos Cantam", "a": "Jorge & Mateus", "d": 197, "p": "t", "x": "[Verso]\nC#m E\nB F# (4x)\n[Refrão]\nG#m E\nB F# (2x)", "k": "C#m", "u": "https://www.cifras.com.br/cifra/jorge-e-mateus/os-anjos-cantam", "b": 90, "r": "D--U DUD- -U-U DUDU"},
+{"id": "p-seu-astral", "t": "Seu Astral", "a": "Jorge & Mateus", "d": 195, "p": "t", "x": ""},
+{"id": "p-flor-e-o-beija-flor", "t": "Flor e o Beija-Flor", "a": "Henrique & Juliano e Marília Mendonça", "d": 192, "p": "t", "x": "[Intro]\nC9 G Dm F\n[Verso]\nC9 G Am\nG C9\nG Am\nDm Am\nF G\nDm F\nDm G\n[Refrão]\nC9 G\nDm\nF C9\nG Dm\nF G C9", "k": "C", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/flor-e-o-beija-flor", "b": 102, "r": "DD DU D-"},
+{"id": "p-seu-policia", "t": "Seu Polícia", "a": "Zé Neto & Cristiano", "d": 169, "p": "t", "x": "[Intro]\nF Dm C Bb9\n[Verso]\nF C\nDm Bb9 (2x)\n[Refrão]\nF C\nDm Bb9 (2x)\n[Final, meio tom acima]\nB9 F#\nC# D#m (2x)\nB9 F#", "k": "F", "u": "https://www.cifras.com.br/cifra/ze-neto-e-cristiano/seu-policia"},
+{"id": "p-suite-14", "t": "Suíte 14", "a": "Henrique & Diego e MC Guimê", "d": 178, "p": "t", "x": "[Verso]\nBbm Gb\nDb Ab (2x)\n[Pré-refrão]\nEbm Gb\nDb Ab (2x)\n[Refrão]\nBbm Gb\nDb Ab (2x)\nAº\n[Final]\nBbm Gb\nDb Ab\nBbm", "k": "Bbm", "u": "https://www.cifras.com.br/cifra/henrique-e-diego/suite-14"},
+{"id": "p-impressionando-os-anjos", "t": "Impressionando os Anjos", "a": "Gustavo Mioto", "d": 208, "p": "t", "x": "[Intro]\nA E D (2x)\n[Verso]\nA E D A E\nA E D A\n[Pré-refrão]\nBm D A E\nBm D A F#m E\n[Refrão]\nA D\nBm D E (3x)\nA D A", "k": "A", "u": "https://www.cifras.com.br/cifra/gustavo-mioto/impressionando-os-anjos"},
+{"id": "p-como-faz-com-ela", "t": "Como Faz com Ela", "a": "Marília Mendonça", "d": 150, "p": "t", "x": "[Intro]\nCm Bb/D Eb\n[Verso]\nGm F9 Cm\n[Parte 2]\nGm F9 Cm (2x)\n[Refrão]\nF9\nGm F9 Cm (3x)\n[Final]\nF9 Gm", "k": "Gm", "u": "https://www.cifras.com.br/cifra/marilia-mendonca/como-faz-com-ela"},
+{"id": "p-ele-quer-ser-eu", "t": "Ele Quer Ser Eu", "a": "Henrique & Juliano", "d": 183, "p": "t", "x": "[Intro]\nEm D Am C\n[Verso]\nEm D\nAm C (2x)\n[Pré-refrão]\nC D Em (2x)\nAm\nAm C D\n[Refrão]\nG D\nAm Em D\nG D\nAm Em\nD", "k": "Em", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/ele-quer-ser-eu"},
+{"id": "p-alo-porteiro", "t": "Alô Porteiro", "a": "Marília Mendonça", "d": 196, "p": "ct", "x": ""},
+{"id": "p-infiel", "t": "Infiel", "a": "Marília Mendonça", "d": 201, "p": "t", "x": "[Intro]\nAm Em D A\n[Verso]\nEm C\nD Em (2x)\nC D\nAm\n[Pré-refrão]\nEm G\nD Am (2x)\nC\n[Refrão]\nAm Em\nD A (2x)\nAm Em\n[Solo]\nAm Em D A", "k": "Em", "u": "https://www.cifras.com.br/cifra/marilia-mendonca/infiel", "b": 62, "r": "DU-U DUDU"},
+{"id": "p-largado-as-tracas", "t": "Largado às Traças", "a": "Zé Neto & Cristiano", "d": 234, "p": "t", "x": "[Intro]\nB C# D#m (2x)\n[Verso]\nB C# D#m (2x)\nC# C\nB C# D#m (2x)\n[Refrão]\nB C# D#m (4x)\n[Ponte]\nC# B C# (2x)\nD#m\n[Final]\nB C# D#m", "k": "B", "u": "https://www.cifras.com.br/cifra/ze-neto-e-cristiano/largado-as-tracas"},
+{"id": "p-bem-pior-que-eu", "t": "Bem Pior que Eu", "a": "Marília Mendonça", "d": 168, "p": "t", "x": "[Intro]\nF G Am C Em\n[Verso]\nF G\nAm C (2x)\n[Pré-refrão]\nF G\nAm C\nF\nG Am C\n[Refrão]\nF G\nAm C (3x)\n[Final]\nF G Am C\nF G Am", "k": "C", "u": "https://www.cifras.com.br/cifra/marilia-mendonca/bem-pior-que-eu"},
+{"id": "p-eu-sei-de-cor", "t": "Eu Sei de Cor", "a": "Marília Mendonça", "d": 185, "p": "t", "x": "[Intro]\nA E F#m D\n[Verso]\nA C#m\nF#m D\nA E\nF#m D\nB7 E\n[Refrão]\nA E\nF#m D (2x)\nE A\n[Final]\nA E F#m D A", "k": "A", "u": "https://www.cifras.com.br/cifra/marilia-mendonca/eu-sei-de-cor", "b": 125, "r": "DU -U DU D-"},
+{"id": "p-ao-vivo-e-a-cores", "t": "Ao Vivo e a Cores", "a": "Matheus & Kauan e Anitta", "d": 180, "p": "t", "x": "[Música toda]\nC9 D\nEm7 G (2x)\n[Final]\nC9", "k": "G", "u": "https://www.cifras.com.br/cifra/matheus-e-kauan/ao-vivo-e-a-cores-part-anitta"},
+{"id": "p-you-shook-me-all-night-long", "t": "You Shook Me All Night Long", "a": "AC/DC", "d": 210, "p": "t", "x": "[Verso]\nG C (2x)\nG D (4x)\nG\n[Refrão]\nG C9\nG/B D (4x)\nG", "k": "G", "u": "https://www.cifras.com.br/cifra/acdc/you-shook-me-all-night-long", "b": 126},
+{"id": "p-aerials", "t": "Aerials", "a": "System of a Down", "d": 235, "p": "t", "x": ""},
+{"id": "p-september", "t": "September", "a": "Earth, Wind & Fire", "d": 215, "p": "t", "x": "[Intro e verso]\nD7M C#m7\nBm7 C#m7\nF#m7\nD7M C#m7\nBm7 C#m7\nC#7/F F#m7\nG7M/A\n[Refrão]\nBm7 E7\nC#m7 F#m7 (3x)\nG7M/A", "k": "D", "u": "https://www.cifras.com.br/cifra/earth-wind-fire/september"},
+{"id": "p-o-descobridor-dos-sete-mares", "t": "O Descobridor dos Sete Mares", "a": "Tim Maia", "d": 265, "p": "ct", "x": "[Intro]\nAbm7 Db7\n[Verso]\nAbm7 Db7 (8x)\n[Refrão]\nEbm7 Ab7\nDbm Gb (2x)\nAbm7 Db7", "k": "Abm", "u": "https://www.cifras.com.br/cifra/tim-maia/o-descobridor-dos-sete-mares"},
+{"id": "p-flashdance-what-a-feeling", "t": "Flashdance... What a Feeling", "a": "Irene Cara", "d": 237, "p": "t", "x": "[Intro]\nBb F Cm Gm\n[Verso]\nBb F\nCm Gm\nEb Bb\nAb F (2x)\n[Refrão]\nGm F Eb (2x)\nBb Cm Bb\nEb F\n[Final]\nAb F (2x)\nGm F Eb F\nGm F Eb", "k": "Bb", "u": "https://www.cifras.com.br/cifra/irene-cara/flashdance-what-a-feeling"},
+{"id": "p-listen-to-your-heart", "t": "Listen to Your Heart", "a": "Roxette", "d": 328, "p": "t", "x": "[Verso]\nAm F G (3x)\nAm F Dm\n[Refrão]\nAm F\nC G (2x)\nC G F C\nAm F G\nAm\n[Ponte]\nD Bm\nA G (2x)", "k": "Am", "u": "https://www.cifras.com.br/cifra/roxette/listen-to-your-heart"},
+{"id": "p-ta-vendo-aquela-lua", "t": "Tá Vendo Aquela Lua", "a": "Exaltasamba", "d": 196, "p": "t", "x": "[Verso]\nB7M B7(13-)\nE7M(9) (2x)\nC#m7 G#m7\nFm7(b5) E7M(9)\nF#4(7/9) B7M\n[Refrão]\nB7(13-) E7M(9)\nF#4(7/9) B7M\nB7(13-) E7M(9)\nD#7(9-) G#m7 D#m7 (2x)\nE7M(9) F#4(7/9)\nB7M", "k": "B", "u": "https://www.cifras.com.br/cifra/exaltasamba/ta-vendo-aquela-lua", "b": 80, "r": "D-U- DU-U D-U- DU--"},
+{"id": "p-nem-de-graca", "t": "Nem de Graça", "a": "Pixote", "d": 172, "p": "t", "x": "[Intro]\nEb9 F11\nGm11 Bb/D\n[Verso]\nEb9 F/A\nGm11 F\nEb9 F/A\nDm7 Gm7 Bb/D\nGm7 F\nEb9 F11\nGm11 F11\n[Pré-refrão]\nF Fm7 Bb7(4/9)\nEb9 F\nDm7 Gm7 Gm7/F\nC7(9) Eb9 Ebm6\n[Solo]\nEb9 F11\nGm11 F11\nGm11 G4", "k": "Eb", "u": "https://www.cifras.com.br/cifra/pixote/nem-de-graca"},
+{"id": "p-velocidade-da-luz", "t": "Velocidade da Luz", "a": "Grupo Revelação", "d": 225, "p": "t", "x": "[Intro]\nGm7 Cm\nAm7 D7 Gm7 D7\n[Verso]\nGm7 D7\nCm F7\nBb F7\nF#7 G7\nCm D7 Gm7\n[Refrão]\nD7 Gm7\nCm F7 Bb\nD7 Gm\nAb7M Am7(b5)\nD7 Gm7 D7", "k": "Gm", "u": "https://www.cifras.com.br/cifra/grupo-revelacao/velocidade-da-luz"},
+{"id": "p-teto-de-vidro", "t": "Teto de Vidro", "a": "Pitty", "d": 212, "p": "c", "x": "[Intro]\nC#5 A B (4x)\n[Refrão]\nC#m A B (4x)\n[Verso]\nC#m A\nC#m A B\nEm G#\nC#m B Cº C#m\nB A B C#m\nB A G#m\nC#m A (2x)\n[Ponte]\nC#m E\nB A (4x)", "k": "C#m", "u": "https://www.cifras.com.br/cifra/pitty/teto-de-vidro"},
+{"id": "p-memorias", "t": "Memórias", "a": "Pitty", "d": 214, "p": "c", "x": "[Intro]\nG\n[Verso]\nG C\nF#º Dm (2x)\n[Refrão]\nG\nF#º Am\nBb Am\nDm (2x)\n[Final]\nG", "k": "G", "u": "https://www.cifras.com.br/cifra/pitty/memorias"},
+{"id": "p-whisky-a-go-go", "t": "Whisky a Go-Go", "a": "Roupa Nova", "d": 249, "p": "c", "x": "[Intro]\nE D/E G/E A/E (4x)\n[Verso]\nE A7 (2x)\nE\nB7 A7 E (2x)\nB7\n[Refrão]\nE C#m (2x)\nA B7 E B7", "k": "E", "u": "https://www.cifras.com.br/cifra/roupa-nova/whisky-a-go-go", "b": 135, "r": "DU DD DU DU"},
+{"id": "p-sinonimos", "t": "Sinônimos", "a": "Zé Ramalho", "d": 389, "p": "c", "x": "[Verso]\nA Em\nG A7 D (3x)\nA Em\nG A\n[Ponte]\nG A (2x)\nEm D\n[Refrão]\nA Em\nG A7 D (4x)\n[Final]\nA Em\nG A7 D (4x)\nG D", "k": "D", "u": "https://www.cifras.com.br/cifra/ze-ramalho/sinonimos", "b": 137, "r": "D- DU DU D- DU DU"},
+{"id": "p-i-wanna-be-yours", "t": "I Wanna Be Yours", "a": "Arctic Monkeys", "d": 183, "p": "c", "x": "[Intro]\nCm Fm Gm (2x)\n[Verso]\nCm\nFm Gm (4x)\n[Pré-refrão]\nFm Gm\nCm Fm\nFm Gm\n[Refrão]\nCm\nBb Ab (2x)\nGm\n[Final]\nCm Bb Ab (6x)\nGm", "k": "Cm", "u": "https://www.cifras.com.br/cifra/arctic-monkeys/i-wanna-be-yours", "b": 68},
+{"id": "p-heaven", "t": "Heaven", "a": "Bryan Adams", "d": 243, "p": "c", "x": "[Intro]\nC Am7\nC/G F (2x)\n[Verso]\nC Am7 G\nDm Am\nBb G\nC Am7 G\nDm Am\nBb F/A\nG\n[Refrão]\nF G Am\nC F\nF G Am\nG (2x)\n[Ponte]\nG/B C9 Dm C9 F\nAm G\nC9 Dm C9 F\nC G\n[Solo]\nF G Am C F\nF G Am G\n[Final]\nF G Am C F\nF G Am G (2x)", "k": "C", "u": "https://www.cifras.com.br/cifra/bryan-adams/heaven"},
+{"id": "p-nosso-xote", "t": "Nosso Xote", "a": "Bicho de Pé e Janayna Pereira", "d": 223, "p": "c", "x": "[Intro]\nF A Dm\nDm C#m Cm\nF Bb\nC7 F C7 (2x)\n[Música]\nF A Dm\nDm C#m Cm\nF Bb\nC7 F C7", "k": "F", "u": "https://www.cifras.com.br/cifra/bicho-de-pe/nosso-xote"},
+{"id": "p-sonifera-ilha", "t": "Sonífera Ilha", "a": "Titãs", "d": 174, "p": "c", "x": "[Intro]\nAm\n[Verso]\nAm\nDm Am\nG F E\n[Refrão]\nAm Dm\nE7 Am (2x)\n[Ponte]\nAm Dm\nE7 A7\nDm G C9\nE A7\nDm G C9\nF E\n[Final]\nAm", "k": "Am", "u": "https://www.cifras.com.br/cifra/titas/sonifera-ilha"},
+{"id": "p-amianto", "t": "Amianto", "a": "Supercombo", "d": 257, "p": "c", "x": "[Intro]\nDm\n[Verso]\nDm F\nC Gm (2x)\n[Verso 2]\nDm F\nC Gm\nBb Dm\nC Gm\nBb Dm\nC Bb\n[Refrão]\nA5 Bb5\nBb F\nC Gm\nA5 Bb5 Dm\nC Bb\n[Passagem]\nDm F C Gm\n[Verso 3]\nDm F\nC Bb Dm\nC Gm\nBb Dm\nC G5\n[Final]\nDm F\nC Gm", "k": "Dm", "u": "https://www.cifras.com.br/cifra/supercombo/amianto"},
+{"id": "p-behind-blue-eyes", "t": "Behind Blue Eyes", "a": "Limp Bizkit", "d": 269, "p": "c", "x": "[Intro]\nEm G6\nD9 C9 Asus2\n[Verso]\nEm G6\nD9 C9\nAsus2 (2x)\n[Refrão]\nC9 D G\nC9 D\nE E4 E E4 E\nBm C9\nD Asus2", "k": "Em", "u": "https://www.cifras.com.br/cifra/limp-bizkit/behind-blue-eyes", "b": 120},
+{"id": "p-piloto-automatico", "t": "Piloto Automático", "a": "Supercombo", "d": 197, "p": "c", "x": ""},
+{"id": "p-a-noite", "t": "A Noite", "a": "Tiê", "d": 218, "p": "c", "x": "[Intro]\nF C Em Dm\n[Verso]\nF C\nEm Dm (2x)\n[Refrão]\nF C\nEm Am (2x)\n[Refrão com variação]\nF C\nEm Am\nF C\nEm Bb9\n[Final]\nF C\nEm Am\nF C\nEm\nF C (3x)", "k": "F", "u": "https://www.cifras.com.br/cifra/tie/a-noite"},
+{"id": "p-flor-de-tangerina", "t": "Flor de Tangerina", "a": "Alceu Valença", "d": 181, "p": "c", "x": "[Intro]\nD#m7(b5) G#7/5+\nC#m7 F#m7\nB7 E7+\nA7+ G#7/5+\nC#m7 G#7 C#m7\n[Verso]\nD#m7(b5) G#7/5+\nC#m7 (2x)\n[Refrão]\nC#7 F#m7\nB7 E7+\nA7+ G#7/5+\nG#7 C#m7 (2x)\n[Final]\nG#7 C#m7", "k": "C#m", "u": "https://www.cifras.com.br/cifra/alceu-valenca/flor-de-tangerina"},
+{"id": "p-dona-da-minha-cabeca", "t": "Dona da Minha Cabeça", "a": "Geraldo Azevedo", "d": 205, "p": "c", "x": "[Intro]\nBm G D F#7 (4x)\n[Música toda]\nBm G D F#7\n[Final]\nG D", "k": "Bm", "u": "https://www.cifras.com.br/cifra/geraldo-azevedo/dona-da-minha-cabeca"},
+{"id": "p-war", "t": "War", "a": "Sum 41", "d": 209, "p": "c", "x": "[Intro e refrão]\nEbm F#\nC# Bb (2x)\nEb\n[Verso]\nEbm F#\nC# Ab (2x)\n[Pré-refrão]\nB Bb\n[Ponte]\nEbm F# C# Bbm\nEbm F# C# Bb", "k": "Ebm", "u": "https://www.cifras.com.br/cifra/sum-41/war"},
+{"id": "p-bad-liar", "t": "Bad Liar", "a": "Imagine Dragons", "d": 260, "p": "c", "x": "[Intro]\nEb\n[Verso]\nEb Cm\nAb Bb (2x)\n[Pré-refrão]\nCm Ab\nEb Bb (2x)\n[Refrão]\nCm Ab\nEb Bb (2x)\n[Ponte]\nAb Bb\nGm Cm Bb\nAb Bb\n[Final]\nCm Ab Eb Bb", "k": "Eb", "u": "https://www.cifras.com.br/cifra/imagine-dragons/bad-liar", "b": 89, "r": "D--- D-DU -UD- D-DU"},
+{"id": "p-mary-on-a-cross", "t": "Mary on a Cross", "a": "Ghost", "d": 244, "p": "c", "x": "[Verso]\nG#m B F# (3x)\nC#m E\nG#m F#\n[Refrão]\nB G#m D#m F# (2x)\nE\nB F# G#m D#m\nE\nB F#\n[Final]\nB F# G#m E (4x)\nB F# B", "k": "G#m", "u": "https://www.cifras.com.br/cifra/ghost/mary-on-a-cross", "b": 130},
+{"id": "p-die-with-a-smile", "t": "Die With a Smile", "a": "Lady Gaga e Bruno Mars", "d": 251, "p": "c", "x": "[Intro]\nA7+ D7+ (2x)\n[Verso]\nA7+ D7+ (2x)\nA7+ C#m7\nF#7 F#m7\n[Refrão]\nBm7 E7\nC#m7 F#m7 (2x)\nBm7 E7\nA7+ E/G# F#m7\nBm7 E7\nA7+ D7+\n[Ponte]\nBm7 E7\nC#m7 F#m7 (4x)\n[Final]\nBm7 C#7\nF#m7 B7\nBm7 E7\nA7+ D7+\nA7+", "k": "A", "u": "https://www.cifras.com.br/cifra/lady-gaga/die-with-a-smile-feat-bruno-mars", "b": 105, "r": "D-D UDU"},
+{"id": "p-summertime-sadness", "t": "Summertime Sadness", "a": "Lana Del Rey", "d": 265, "p": "c", "x": "[Intro]\nF Am G (2x)\n[Verso e refrão]\nF Am\nG F\n[Ponte]\nG Am\nF Dm\nG Am\nF Dm\nG F G", "k": "Am", "u": "https://www.cifras.com.br/cifra/lana-del-rey/summertime-sadness", "c": 4, "b": 112, "r": "D- -U D- DU"},
+{"id": "p-era-um-garoto-que-como-eu-am", "t": "Era um Garoto que Como Eu Amava os Beatles e os Rolling Stones", "a": "Engenheiros do Hawaii", "d": 265, "p": "c", "x": "[Verso]\nE B\nA B (4x)\n[Pré-refrão]\nE A\nB E\nA\nF#7 B\n[Ponte]\nE G A B (2x)\nA G#m F#m E\nA G# A A# B\n[Refrão]\nE A\nB (2x)\nE B", "k": "E", "u": "https://www.cifras.com.br/cifra/engenheiros-do-hawaii/era-um-garoto-que-como-eu-amava-os-beatles-e-os-rolling-stones"},
+{"id": "p-depois", "t": "Depois", "a": "Marisa Monte", "d": 173, "p": "c", "x": "[Verso]\nBb D7\nGm Bb7\nEb F\nBb Bb7\n[Refrão]\nEb F\nBb Bb7\nEb F\n[Final]\nEb F\nEb Bb", "k": "Bb", "u": "https://www.cifras.com.br/cifra/marisa-monte/depois", "b": 70, "r": "D-D- D-DU D-D- D-DU"});
+const PL={"pose": "ct", "lagrimas": "t", "stone": "ct", "bolero": "ct", "erros": "c", "simetria": "c", "papa": "c", "epitafio": "t", "resposta": "ct", "sutil": "ct", "andei": "ct", "fugir": "c", "aonde": "t", "quixote": "c", "fim": "c", "porvoce": "c", "highway": "ct"};S.forEach(s=>{if(!s.p)s.p=PL[s.id]||''});
+const BASE=S.slice();
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---------- teoria ---------- */
+const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const pc=n=>(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[n[0]]+(n[1]==='#'?1:n[1]==='b'?11:0))%12,md=n=>((n%12)+12)%12;
+const RX=/^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|º|°|\+|-|\d+|\([^)\s]*\)|[#b]\d+|\/\d+)*)(?:\/([A-G][#b]?))?$/;
+const flat=k=>[5,10,3,8,1].includes(k.endsWith('m')?md(pc(k)+3):pc(k));
+function tr(ch,n,fl){if(!md(n))return ch;const m=ch.match(RX);if(!m)return ch;const N=fl?FL:SH;return N[md(pc(m[1])+n)]+m[2]+(m[3]?'/'+N[md(pc(m[3])+n)]:'')}
+const EXATO=/^(|m|7|m7|7M|7\+|4|sus4|9|add9|5|º|dim|5\+|m7M|m7\(11\)|7sus4|6|5\(9\)|m7b5|m7\(b5\)|sus2|7\/4)$/;
+function qual(s){s=s.replace(/°/g,'º');if(s==='6'||s==='11')return s;
+ if(/^m(aj)?7?.*b5/.test(s))return'm7b5';if(/^(º|dim)/.test(s))return'dim';if(/^(5\+|\+|aug|#5)/.test(s))return'aug';
+ if(/^m\(?(7M|7\+|maj7|M7)/.test(s))return'mM7';if(/^m7\(11\)/.test(s))return'm711';if(/^m(in)?(7|9)/.test(s))return'm7';if(/^m(?!aj)/.test(s))return'm';
+ if(/^(7M|7\+|maj7|M7)/.test(s))return'7M';if(/^7(sus4|\/4|\(4\))/.test(s))return'7sus4';if(/^(7|9\(|13)/.test(s))return'7';
+ if(/^(4|sus4|sus$)/.test(s))return'sus4';if(/^(9|add9|2|sus2|5\(9\))/.test(s))return'9';if(s==='5')return'5';return''}
+function simp(ch){const m=ch.match(RX);if(!m)return ch;const q=qual(m[2]);return m[1]+({m7:'m',mM7:'m',m711:'m',7:'7','7sus4':'7',5:'5',dim:'º',m7b5:'º'}[q]||(q==='m'?'m':''))}
+const X=-1,OP={'0':[X,3,2,0,1,0],'0:7':[X,3,2,3,1,0],'0:7M':[X,3,2,0,0,0],'0:9':[X,3,2,0,3,0],'2':[X,X,0,2,3,2],'2:m':[X,X,0,2,3,1],'2:7':[X,X,0,2,1,2],'2:m7':[X,X,0,2,1,1],'2:7M':[X,X,0,2,2,2],'2:sus4':[X,X,0,2,3,3],'2:9':[X,X,0,2,3,0],'2:5':[X,X,0,2,3,X],'7':[3,2,0,0,0,3],'7:7':[3,2,0,0,0,1],'7:7M':[3,2,0,0,0,2],'7:aug':[3,2,1,0,0,3],'11:7':[X,2,1,2,0,2],'11:m711':[X,2,0,2,0,0],'5:9':[X,X,3,2,1,3],'5:7M':[X,X,3,2,1,0],'6:11':[2,4,4,3,0,0],'2:6':[X,X,0,2,0,2],'7:9':[3,X,0,2,0,3],'4:9':[0,2,4,1,0,0]};
+const SL={'2/6':[2,X,0,2,3,2],'0/4':[0,3,2,0,1,0],'7/11':[X,2,0,0,3,3],'9/1':[X,4,2,2,2,X],'11/3':[X,6,4,4,4,X],'4/8':[4,X,2,4,0,0],'4/9':[X,0,2,1,0,0],'7/2':[X,X,0,0,0,3],'4m/6':[2,2,2,0,0,0],'6m/4':[0,4,4,2,2,2],'1m/8':[4,4,6,6,5,4],'0/7':[3,3,2,0,1,0],'2/9':[X,0,0,2,3,2],'7/6':[2,X,0,0,0,3],'9m/7':[3,0,2,2,1,0],'8/0':[X,3,1,1,1,X],'2/11':[X,2,0,2,3,X],'2/7':[3,X,0,2,3,X],'4m/11':[X,2,2,0,0,0],'2/4':[0,X,0,2,3,2],'7/4':[0,X,0,0,0,3],'9/4':[0,0,2,2,2,0],'5/9':[X,0,3,2,1,1],'2/0':[X,3,0,2,3,2],'2m/0':[X,3,0,2,3,1],'1m/11':[X,2,2,1,2,0],'10/2':[X,X,0,3,3,1],'7m/5':[1,X,0,3,3,3]};
+const ES={'':[0,2,2,1,0,0],6:[0,2,2,1,2,0],11:[0,2,2,1,0,0],m:[0,2,2,0,0,0],7:[0,2,0,1,0,0],m7:[0,2,0,0,0,0],'7M':[0,2,1,1,0,0],sus4:[0,2,2,2,0,0],'7sus4':[0,2,0,2,0,0],5:[0,2,2,X,X,X],mM7:[0,2,1,0,0,0]};
+const AS={'':[X,0,2,2,2,0],6:[X,0,2,2,2,2],11:[X,0,2,2,2,0],m:[X,0,2,2,1,0],7:[X,0,2,0,2,0],m7:[X,0,2,0,1,0],'7M':[X,0,2,1,2,0],sus4:[X,0,2,2,3,0],'7sus4':[X,0,2,0,3,0],9:[X,0,2,2,0,0],5:[X,0,2,2,X,X],dim:[X,0,1,2,1,X],m7b5:[X,0,1,0,1,X],aug:[X,0,3,2,2,1],mM7:[X,0,2,1,1,0]};
+function forma(ch){const f=forma0(ch),m=ch.match(RX);if(f)f.ap=m[3]&&/^(4|9|7|7M|m7)$/.test(m[2])||!EXATO.test(m[2])&&!(m[2]==='11'&&f.f[4]===0&&f.f[0]===2);return f}
+function forma0(ch){const m=ch.match(RX);if(!m)return null;let q=qual(m[2]);const r=pc(m[1]);
+ if(m[3]){const s=SL[r+(q==='m'||q==='m7'?'m':'')+'/'+pc(m[3])];if(s)return{f:s,bar:0}}
+ const o=OP[r+(q?':'+q:'')];if(o)return{f:o,bar:0,bx:m[3]};if(q==='m711')q='m7';
+ const L=[];if(ES[q])L.push([md(r-4),ES[q]]);if(AS[q])L.push([md(r-9),AS[q]]);L.sort((a,b)=>a[0]-b[0]);
+ const[g,s]=L[0];return{f:s.map(v=>v<0?X:v+g),bar:g&&q!=='5'&&q!=='dim'?g:0,bx:m[3]}}
+function dese(ch){const s=forma(ch);if(!s)return'';const u=s.f.filter(v=>v>0),mx=Math.max(...u,1),b=mx<=4?1:Math.min(...u);let h='';const x=i=>40+i*26,y=j=>40+j*32;
+ for(let i=0;i<6;i++)h+=`<path d="M${x(i)} 40V168" stroke="var(--mut)" stroke-width="${2.4-i*.25}"/>`;
+ for(let j=0;j<5;j++)h+=`<path d="M40 ${y(j)}H170" stroke="var(--mut)" stroke-width="${j||b>1?1:5}"/>`;
+ if(b>1)h+=`<text x="18" y="${y(0)+21}" font-size="15" text-anchor="middle" fill="var(--ink)">${b}ª</text>`;
+ if(s.bar){const a=s.f.findIndex(v=>v===s.bar),z=5-[...s.f].reverse().findIndex(v=>v===s.bar);h+=`<rect x="${x(a)-9}" y="${y(s.bar-b)+7}" width="${x(z)-x(a)+18}" height="18" rx="9" fill="#2453C7"/>`}
+ s.f.forEach((v,i)=>{h+=v>0?`<circle cx="${x(i)}" cy="${y(v-b)+16}" r="10" fill="#2453C7"/>`:`<text x="${x(i)}" y="30" font-size="17" text-anchor="middle" fill="var(--ink)">${v<0?'×':'○'}</text>`});
+ return`<svg viewBox="0 0 200 180" role="img" aria-label="Desenho do acorde ${esc(ch)}">${h}</svg>`}
+
+/* ---------- dados salvos ---------- */
+let D={},cur=null,filtro='todas',editando=false,P={z:1,v:1};
+const lsk='cantar-v1';
+try{const j=JSON.parse(localStorage.getItem(lsk)||'{}');D=j.D||{};P=Object.assign(P,j.P)}catch(e){}
+const g=id=>D[id]||{},loc=()=>{try{localStorage.setItem(lsk,JSON.stringify({D,P}));return true}catch(e){return false}};
+function muda(id,o){D[id]={...g(id),...o,em:Date.now()};$('onde').textContent=loc()?'Salvo neste aparelho.':'Não consegui salvar: a memória do navegador está cheia ou bloqueada.'}
+navigator.storage?.persist?.().catch(()=>{});
+/* cópia de segurança */
+$('bk').onclick=async()=>{const n='cantar-copia.json',f=new File([JSON.stringify({app:'cantar',D,P})],n,{type:'application/json'});
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});$('bkm').textContent='Cópia pronta.';return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('bkm').textContent='Cópia baixada.'};
+$('rb').onclick=()=>$('arq').click();
+$('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='cantar'||!j.D||typeof j.D!=='object')throw 0;let n=0;
+ Object.keys(j.D).forEach(id=>{if(!BASE.some(s=>s.id===id)&&!/^u\d+$/.test(id))return;const v=j.D[id];if(!v||typeof v!=='object'||(v.em||0)<=(g(id).em||0))return;const t=x=>typeof x==='string'?x:'';D[id]={fav:!!v.fav,st:t(v.st),obs:t(v.obs),own:t(v.own),tr:+v.tr||0,em:+v.em||0};if(id[0]==='u'&&/^u\d/.test(id)){D[id].t=t(v.t);D[id].a=t(v.a);if(v.del)D[id].del=1}if(Number.isInteger(v.cp)&&v.cp>=0&&v.cp<10)D[id].cp=v.cp;n++});
+ const ok=loc();lista();$('bkm').textContent=!ok?'Não consegui salvar a cópia neste aparelho.':n?n+(n>1?' músicas restauradas.':' música restaurada.'):'Este aparelho já tem a versão mais nova.'}catch(x){$('bkm').textContent='Esse arquivo não é uma cópia deste app.'}};
+/* uso sem internet */
+if('serviceWorker'in navigator&&location.protocol!=='file:'){$('off').textContent='Preparando o uso sem internet…';
+ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('off').textContent='Pronto para usar sem internet.').catch(()=>$('off').textContent='Ainda não ficou pronto para uso sem internet. Abra de novo com conexão.')}
+const rede=()=>{$('fonte').parentNode.hidden=!navigator.onLine};addEventListener('online',rede);addEventListener('offline',rede);rede();
+
+/* ---------- lista ---------- */
+const FT=[['todas','Todas'],['fav','Favoritas'],['treino','Treinando'],['toco','Já toco']],ST=[['quero','Quero aprender'],['treino','Treinando'],['toco','Já toco']];
+const estr=on=>`<svg viewBox="0 0 24 24" fill="${on?'#E0A91B':'none'}" stroke="${on?'#E0A91B':'currentColor'}" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>`;
+const lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const prox1=t=>{for(const l of t.split('\n'))if(linAc(l))for(const w of l.trim().split(/\s+/)){const m=w.replace(/^\(/,'').match(RX);if(m)return m[1]+(/^m(?!aj)/.test(m[2])?'m':'')}return''};
+const tem=s=>!!(g(s.id).own||s.x),tomDe=s=>g(s.id).own&&(!s.k||s.novo)?prox1(g(s.id).own):s.k||'';
+/* músicas criadas pelo usuário vivem em D com id u... */
+function monta(){const id=cur&&cur.id;S.length=0;S.push(...BASE,...Object.keys(D).filter(i=>/^u\d+$/.test(i)&&!D[i].del&&D[i].t).map(i=>({id:i,t:String(D[i].t),a:String(D[i].a||''),d:210,p:'',x:'',novo:1})));if(id)cur=S.find(s=>s.id===id)||cur}
+const tomSom=(s,n)=>{const k=tomDe(s);if(!k)return'–';const v=tr(k,n,false),m=v.match(RX);return flat(v)?FL[pc(m[1])]+m[2]:v};
+let ordem=[];P.pl=P.pl||'x';
+function lista(){monta();const bt=(L,v,k)=>L.map(f=>`<button data-${k}="${f[0]}" aria-pressed="${f[0]===v}">${f[1]}</button>`).join('');
+ $('seg').innerHTML=bt(FT,filtro,'f');$('spl').innerHTML=bt([['x','Tudo'],['c','Cantar'],['t','TG Mix']],P.pl,'p');$('soac').setAttribute('aria-pressed',!!P.ac);
+ const q=lim($('busca').value.trim()),L=S.filter(s=>(P.pl==='x'||s.p.includes(P.pl))&&(!P.ac||tem(s))&&(!q||lim(s.t+' '+s.a).includes(q))&&(filtro==='todas'||(filtro==='fav'?g(s.id).fav:g(s.id).st===filtro)));
+ L.sort((a,b)=>tem(b)-tem(a)||a.t.localeCompare(b.t,'pt'));ordem=L.map(s=>s.id);
+ $('itens').innerHTML=L.map(s=>{const o=g(s.id),st=ST.find(z=>z[0]===o.st),t=tem(s);return`<li class="${t?'':'sem'}"><button class="ab" data-id="${s.id}"><b>${esc(s.t)}</b><span>${esc(s.a)}</span><span>${t?`Tom <i>${esc(tomSom(s,(s.c||0)+(+o.tr||0)))}</i>`:'Sem acordes ainda'}${t&&s.m&&!o.own?' · a conferir':''}${st?' · '+st[1]:''}</span></button><button class="st" data-s="${s.id}" aria-label="Favoritar ${esc(s.t)}">${estr(o.fav)}</button></li>`}).join('');
+ $('vazio').hidden=!!L.length;$('resumo').textContent=S.length+' músicas, '+S.filter(tem).length+' com acordes'}
+$('spl').onclick=e=>{const b=e.target.closest('button');if(b){P.pl=b.dataset.p;loc();lista()}};$('soac').onclick=()=>{P.ac=!P.ac;loc();lista()};
+$('nova').onclick=()=>{$('fnv').reset();$('dnv').showModal()};$('nx').onclick=()=>$('dnv').close();
+$('fnv').onsubmit=e=>{e.preventDefault();const t=$('nt').value.trim();if(!t)return;const id='u'+Date.now();muda(id,{t,a:$('na').value.trim()});monta();$('dnv').close();location.hash='m-'+id;setTimeout(()=>$('edita').click(),120)};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;lista()}};$('busca').oninput=lista;
+$('itens').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){muda(b.dataset.s,{fav:!g(b.dataset.s).fav});lista()}else location.hash='m-'+b.dataset.id};
+
+/* ---------- música ---------- */
+const est=()=>{const o=g(cur.id),c0=cur.c||0,c=o.cp??c0,t=+o.tr||0;return{o,c0,c,t,n:t-(c-c0)}};
+const deco=w=>/^(\(?\d+x\)?|x\d+|\||\/|-|–|\(|\)|%)$/i.test(w),ehAc=w=>RX.test(w.replace(/^\((?=[A-G])/,'').replace(/(?<=^[^(]*)\)$/,''));
+const linAc=l=>{const w=l.trim().split(/\s+/).filter(Boolean);return w.length&&w.some(ehAc)&&w.every(v=>ehAc(v)||deco(v))};
+const cifra=()=>g(cur.id).own||cur.x;
+function acordes(){const s=new Set();cifra().split('\n').forEach(l=>{if(linAc(l))l.trim().split(/\s+/).forEach(w=>{w=w.replace(/^\((?=[A-G])/,'').replace(/(?<=^[^(]*)\)$/,'');if(RX.test(w))s.add(w)})});return[...s]}
+function pinta(){const{o,c,c0,t,n}=est(),fl=flat(tr(tomDe(cur)||'C',n,false)),cv=ch=>{const v=tr(ch,n,fl);return P.s?simp(v):v};
+ $('tit').textContent=cur.t;$('art').textContent=cur.a;$('fav').innerHTML=estr(o.fav);$('fav').setAttribute('aria-pressed','false');
+ $('vt').textContent=tomSom(cur,c0+t);$('vc').textContent=c?c+'ª casa':'Sem';$('simp').setAttribute('aria-pressed',!!P.s);
+ $('vel').textContent=String(P.v).replace('.',',')+'×';document.body.style.setProperty('--z',P.z);
+ $('aviso').textContent=!tem(cur)?'':(cur.m&&!o.own?'Acordes a conferir. ':'')+(cur.n&&!o.own?cur.n+' ':'')+(o.own?'Mostrando a sua versão. ':'')+(c?'Com o capo na '+c+'ª casa, toque as formas abaixo.':'Toque num acorde para ver o desenho.');
+ $('ritmo').innerHTML=cur.r?`<section class="sec" style="padding-bottom:0"><h2>Batida${cur.b?', '+cur.b+' bpm':''}</h2><div class="rit" role="img" aria-label="Batida">${cur.r.split(' ').map(q=>[...q].map((k,i)=>`<span class="${k==='-'?'n':''}${i?'':' g'}">${k==='D'?'↓':k==='U'?'↑':'·'}</span>`).join('')).join('')}</div></section>`:cur.b?`<p class="mut" style="padding-top:8px">${cur.b} bpm</p>`:'';
+ const L=cifra().replace(/\r/g,'').split('\n'),temTxt=L.some(l=>l.trim()&&!/^\s*\[.*\]\s*$/.test(l)&&!linAc(l));let h='';
+ if(!temTxt){let ab=0;L.forEach(l=>{const m=l.match(/^\s*\[(.*)\]\s*$/);if(m){h+=(ab?'</section>':'')+`<section class="sec"><h2>${esc(m[1])}</h2>`;ab=1}
+   else if(l.trim()){if(!ab){h+='<section class="sec">';ab=1}let ant='';h+='<div class="lin">'+l.trim().split(/\s+/).map(w=>{if(!RX.test(w)){const k=w.replace(/^\((?=[A-G])/,'').replace(/(?<=^[^(]*)\)$/,'');if(!RX.test(k))return/\d/.test(w)?`<span class="vz">${esc(w.replace(/[()]/g,''))}</span>`:'';w=k}const v=cv(w);if(P.s&&v===ant)return'';ant=v;return`<button class="ac" data-c="${esc(v)}">${esc(v)}</button>`}).join('')+'</div>'}});h+=ab?'</section>':''}
+ else h='<pre>'+L.map(l=>{if(/^\s*\[.*\]\s*$/.test(l))return'\n'+esc(l.trim());if(!linAc(l))return esc(l);
+   let out='',pos=0;l.replace(/\S+/g,(w,i)=>{const pre=/^\((?=[A-G])/.test(w)?'(':'',k0=w.slice(pre.length),suf=!RX.test(k0)&&k0.endsWith(')')?')':'',k=suf?k0.slice(0,-1):k0,v=RX.test(k)?cv(k):null;
+    const gap=Math.max(i-pos,pos?1:0);out+=' '.repeat(gap)+pre+(v?`<b data-c="${esc(v)}">${esc(v)}</b>`:esc(k))+suf;pos+=gap+pre.length+(v||k).length+suf.length});return out}).join('\n')+'</pre>';
+ if(!tem(cur))h='<div style="padding:34px 0 10px"><p style="font-weight:700;font-size:18px">Sem acordes ainda</p><p class="mut" style="margin:6px 0 14px">Abra a cifra no link abaixo, copie e cole aqui.</p><button id="cola" style="background:var(--fill);border-color:var(--fill);color:#fff">Colar cifra</button></div>';
+ $('folha').innerHTML=h;if($('cola'))$('cola').onclick=()=>$('edita').click();$('apaga').hidden=!cur.novo;$('rs').hidden=!cur.x;
+ $('sts').innerHTML=ST.map(s=>`<button data-st="${s[0]}" aria-pressed="${o.st===s[0]}">${s[1]}</button>`).join('');
+ if(document.activeElement!==$('obs'))$('obs').value=o.obs||'';$('fonte').href=cur.u||'https://www.cifraclub.com.br/?q='+encodeURIComponent(cur.t+' '+cur.a);$('fonte').textContent=cur.u?'Abrir a cifra com letra no site':'Procurar no Cifra Club';
+ const O=ordem.includes(cur.id)?ordem.map(i=>S.find(s=>s.id===i)).filter(Boolean):S,i=O.findIndex(s=>s.id===cur.id),a=O[(i+O.length-1)%O.length],p=O[(i+1)%O.length];$('ant').textContent='Anterior: '+a.t;$('prox').textContent='Próxima: '+p.t;$('ant').onclick=()=>location.hash='m-'+a.id;$('prox').onclick=()=>location.hash='m-'+p.id}
+const aj=o=>{muda(cur.id,o);pinta()},lt=v=>v>6?v-12:v<-5?v+12:v;
+$('tm').onclick=()=>aj({tr:lt(est().t-1)});$('tp').onclick=()=>aj({tr:lt(est().t+1)});
+$('cm').onclick=()=>aj({cp:Math.max(0,est().c-1)});$('cp').onclick=()=>aj({cp:Math.min(9,est().c+1)});
+$('orig').onclick=()=>{P.s=false;aj({tr:0,cp:cur.c||0})};$('simp').onclick=()=>{P.s=!P.s;loc();pinta()};
+$('facil').onclick=()=>{const{c0,t}=est(),A=acordes();let best=null;for(let c=0;c<=7;c++){const n=t-(c-c0),b=A.reduce((q,x)=>{const v=tr(x,n,false),f=forma(P.s?simp(v):v);return q+(f&&f.bar?1:0)},0),p=b*10+c;if(!best||p<best.p)best={c,b,p}}
+ aj({cp:best.c});$('aviso').textContent=(best.c?'Capo na '+best.c+'ª casa':'Sem capo')+': '+(best.b?best.b+(best.b>1?' acordes':' acorde')+' com pestana, o mínimo para esse tom.':'nenhuma pestana.')};
+$('fav').onclick=()=>aj({fav:!g(cur.id).fav});$('sts').onclick=e=>{const b=e.target.closest('button');if(b)aj({st:g(cur.id).st===b.dataset.st?'':b.dataset.st})};
+$('obs').oninput=()=>muda(cur.id,{obs:$('obs').value});
+$('folha').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,f=forma(c);$('dn').textContent=c;$('dd').innerHTML=dese(c);$('dt').textContent=f?.ap?'Desenho simplificado desse acorde.':f?.bx?'Com o baixo em '+f.bx+', se conseguir.':f?.bar?'Pestana na '+f.bar+'ª casa.':'';$('dlg').showModal()};
+$('df').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+let conf=0;$('apaga').onclick=()=>{if(!conf){conf=1;$('apaga').textContent='Toque de novo para apagar';return}muda(cur.id,{del:1,own:'',obs:''});location.hash='lista'};
+function edt(on){editando=on;$('ed').hidden=!on;$('folha').hidden=on;$('ritmo').hidden=on}
+$('edita').onclick=()=>{para();$('txt').value=cifra();edt(true);$('ed').scrollIntoView({block:'center'})};$('cx').onclick=()=>edt(false);
+$('sv').onclick=()=>{const v=$('txt').value.replace(/\s+$/,'');edt(false);aj({own:v&&v!==cur.x?v:''});scrollTo(0,0)};$('rs').onclick=()=>{edt(false);aj({own:''})};
+$('zm').onclick=()=>{P.z=Math.max(.7,+(P.z-.1).toFixed(1));loc();pinta()};$('zp').onclick=()=>{P.z=Math.min(1.8,+(P.z+.1).toFixed(1));loc();pinta()};
+/* rolagem: 1× percorre a cifra na duração da música */
+let anda=0,y=0,ult=0,trava=null;
+function para(){anda=0;$('rola').textContent='Rolar';trava?.release?.().catch(()=>{});trava=null}
+function passo(t){if(!anda)return;const dt=Math.min(100,t-(ult||t));ult=t;if(Math.abs(scrollY-y)>40)y=scrollY;const f=$('folha').getBoundingClientRect(),fim=Math.max(scrollY+f.bottom-innerHeight+90,0),tot=Math.max(f.height*.6,200);
+ y+=tot/cur.d*P.v*dt/1000;scrollTo(0,y);if(y>=fim){para();return}requestAnimationFrame(passo)}
+$('rola').onclick=()=>{if(anda)return para();const f=$('folha').getBoundingClientRect();if(f.bottom<innerHeight-80)scrollTo(0,0);anda=1;y=scrollY;ult=0;$('rola').textContent='Parar';navigator.wakeLock?.request('screen').then(w=>anda?trava=w:w.release()).catch(()=>{});requestAnimationFrame(passo)};
+$('vel').onclick=()=>{const V=[.5,.75,1,1.5,2,3];P.v=V[(V.indexOf(P.v)+1)%V.length];loc();pinta()};
+let topoL=0;
+function rota(){para();monta();conf=0;$('apaga').textContent='Apagar música';const s=S.find(s=>'#m-'+s.id===location.hash);if(s&&!cur)topoL=scrollY;cur=s||null;if(!ordem.length)lista();$('dlg').open&&$('dlg').close();edt(false);$('onde').textContent='';$('lista').hidden=!!s;$('tela').hidden=!s;document.body.classList.toggle('mus',!!s);if(s){pinta();scrollTo(0,0)}else{lista();scrollTo(0,topoL)}}
+$('volta').onclick=()=>location.hash='lista';addEventListener('hashchange',rota);
+/* braço de violão da capa */
+{let h='<rect width="393" height="132" fill="#1B3E99"/><rect y="12" width="393" height="108" fill="#16347F"/><rect y="12" width="22" height="108" fill="#EAF4FD"/>';
+[112,196,276,352].forEach(x=>h+=`<rect x="${x}" y="12" width="4" height="108" fill="#8FC9F0"/>`);[236,316].forEach((x,i)=>i||(h+=`<circle cx="${x}" cy="66" r="6" fill="#8FC9F0" opacity=".55"/>`));
+for(let i=0;i<6;i++)h+=`<path d="M0 ${24+i*17}H393" stroke="${i>2?'#F0C44C':'#EAF4FD'}" stroke-width="${1.2+i*.4}"/>`;
+[[236,24],[156,92],[236,109]].forEach(([x,y])=>h+=`<circle cx="${x}" cy="${y}" r="13" fill="#58B4EA"/><circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#fff" stroke-width="2"/>`);$('braco').innerHTML=h}
+rota();
+}
+</script>
+</body>
+</html>
