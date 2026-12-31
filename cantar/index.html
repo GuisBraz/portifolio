@@ -539,7 +539,7 @@ S.push(
 {"id": "p-cuida-bem-dela", "t": "Cuida Bem Dela", "a": "Henrique & Juliano", "d": 200, "p": "t", "x": "[Intro]\nAm C G D\n[Verso]\nAm7 C\nG D (2x)\nAm7 C\nC G\n[Refrão]\nAm7 C\nG D (2x)\nAm7 C G", "k": "Am", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/cuida-bem-dela"},
 {"id": "p-na-hora-da-raiva", "t": "Na Hora da Raiva", "a": "Henrique & Juliano", "d": 174, "p": "t", "x": "[Verso]\nC G\nAm F (2x)\n[Refrão]\nC G\nAm F (3x)", "k": "C", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/na-hora-da-raiva"},
 {"id": "p-os-anjos-cantam", "t": "Os Anjos Cantam", "a": "Jorge & Mateus", "d": 197, "p": "t", "x": "[Verso]\nC#m E\nB F# (4x)\n[Refrão]\nG#m E\nB F# (2x)", "k": "C#m", "u": "https://www.cifras.com.br/cifra/jorge-e-mateus/os-anjos-cantam", "b": 90, "r": "D--U DUD- -U-U DUDU"},
-{"id": "p-seu-astral", "t": "Seu Astral", "a": "Jorge & Mateus", "d": 195, "p": "t", "x": ""},
+{"id": "p-seu-astral", "t": "Seu Astral", "a": "Jorge & Mateus", "d": 195, "p": "t", "x": "[Intro]\nG A2 Bm A2 (2x)\n[Primeira parte]\nG D\nG Bm (2x)\nG", "k": "D", "n": "Incompleta: por enquanto só a intro e o começo da primeira parte."},
 {"id": "p-flor-e-o-beija-flor", "t": "Flor e o Beija-Flor", "a": "Henrique & Juliano e Marília Mendonça", "d": 192, "p": "t", "x": "[Intro]\nC9 G Dm F\n[Verso]\nC9 G Am\nG C9\nG Am\nDm Am\nF G\nDm F\nDm G\n[Refrão]\nC9 G\nDm\nF C9\nG Dm\nF G C9", "k": "C", "u": "https://www.cifras.com.br/cifra/henrique-e-juliano/flor-e-o-beija-flor", "b": 102, "r": "DD DU D-"},
 {"id": "p-seu-policia", "t": "Seu Polícia", "a": "Zé Neto & Cristiano", "d": 169, "p": "t", "x": "[Intro]\nF Dm C Bb9\n[Verso]\nF C\nDm Bb9 (2x)\n[Refrão]\nF C\nDm Bb9 (2x)\n[Final, meio tom acima]\nB9 F#\nC# D#m (2x)\nB9 F#", "k": "F", "u": "https://www.cifras.com.br/cifra/ze-neto-e-cristiano/seu-policia"},
 {"id": "p-suite-14", "t": "Suíte 14", "a": "Henrique & Diego e MC Guimê", "d": 178, "p": "t", "x": "[Verso]\nBbm Gb\nDb Ab (2x)\n[Pré-refrão]\nEbm Gb\nDb Ab (2x)\n[Refrão]\nBbm Gb\nDb Ab (2x)\nAº\n[Final]\nBbm Gb\nDb Ab\nBbm", "k": "Bbm", "u": "https://www.cifras.com.br/cifra/henrique-e-diego/suite-14"},
@@ -592,7 +592,7 @@ const pc=n=>(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[n[0]]+(n[1]==='#'?1:n[1]==='b'?11:
 const RX=/^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|º|°|\+|-|\d+|\([^)\s]*\)|[#b]\d+|\/\d+)*)(?:\/([A-G][#b]?))?$/;
 const flat=k=>[5,10,3,8,1].includes(k.endsWith('m')?md(pc(k)+3):pc(k));
 function tr(ch,n,fl){if(!md(n))return ch;const m=ch.match(RX);if(!m)return ch;const N=fl?FL:SH;return N[md(pc(m[1])+n)]+m[2]+(m[3]?'/'+N[md(pc(m[3])+n)]:'')}
-const EXATO=/^(|m|7|m7|7M|7\+|4|sus4|9|add9|5|º|dim|5\+|m7M|m7\(11\)|7sus4|6|5\(9\)|m7b5|m7\(b5\)|sus2|7\/4)$/;
+const EXATO=/^(|m|7|m7|7M|7\+|4|sus4|9|add9|5|º|dim|5\+|m7M|m7\(11\)|7sus4|6|5\(9\)|m7b5|m7\(b5\)|sus2|2|7\/4)$/;
 function qual(s){s=s.replace(/°/g,'º');if(s==='6'||s==='11')return s;
  if(/^m(aj)?7?.*b5/.test(s))return'm7b5';if(/^(º|dim)/.test(s))return'dim';if(/^(5\+|\+|aug|#5)/.test(s))return'aug';
  if(/^m\(?(7M|7\+|maj7|M7)/.test(s))return'mM7';if(/^m7\(11\)/.test(s))return'm711';if(/^m(in)?(7|9)/.test(s))return'm7';if(/^m(?!aj)/.test(s))return'm';
