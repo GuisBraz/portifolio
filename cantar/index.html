@@ -2,15 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Cantar cifras</title>
+<title>Acorde</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cantar"><meta name="theme-color" content="#2453C7">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acorde"><meta name="theme-color" content="#F8FAFF" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0F172E" media="(prefers-color-scheme:dark)">
 <style>@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(mono.woff2) format("woff2");font-weight:100 800;font-display:swap}</style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F7F9FC,#0F172E);--card:light-dark(#fff,#16203A);--ink:light-dark(#14254A,#E6ECF8);--mut:light-dark(#566585,#A3B0CC);--line:light-dark(#DCE4F0,#2A3759);--royal:light-dark(#2453C7,#8AA4F6);--fill:#2453C7;--ceu:light-dark(#E3F2FC,#1D3157);--gold:light-dark(#8A6500,#F0C44C)}
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFF,#0F172E);--card:light-dark(#fff,#18223F);--ink:light-dark(#1A2A56,#E6ECF8);--mut:light-dark(#5F6C92,#A3B0CC);--line:light-dark(#E1E7F4,#2A3759);--royal:light-dark(#1F5BD0,#8AAEFA);--fill:#1F5BD0;--ceu:light-dark(#E8EEFB,#1D3157);--pil:light-dark(#E8EEFB,#1D3157);--cam:light-dark(#E4E9F5,#1B2645);--gold:light-dark(#8A6500,#F0C44C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;text-align:center;-webkit-text-size-adjust:100%}
@@ -27,30 +27,54 @@ a{color:var(--royal)}.mut{color:var(--mut);font-size:14px}
 <body>
 <main id="lista">
 <style>
-.capa{background:#2453C7;color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 0 0}
-.capa h1{font-size:44px}.capa p{color:#DCE8FF;margin-top:6px}
-.capa svg{display:block;width:100%;height:132px;margin-top:20px}
-.filtros{padding-block:18px 8px;display:grid;gap:10px}
-.filtros input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px;font-size:16px;text-align:center}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{padding:0 4px;font-size:14px}
-#itens{list-style:none;margin:0;padding:0 0 12px;display:grid;gap:8px}
-#itens li{display:grid;grid-template-columns:minmax(0,1fr) 52px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-#itens button{border:0;border-radius:0;background:none}
-.ab{padding:12px 4px 12px 56px;font-weight:400}.ab b{display:block;font-size:17px;line-height:1.25}
-.ab span{display:block;color:var(--mut);font-size:14px;margin-top:2px}.ab i{font-style:normal;color:var(--royal);font-weight:600}
-.st svg{width:24px;height:24px;display:block;margin:auto}
-#dnv input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;text-align:center}#itens li.sem{background:none;border-style:dashed}
+#lista{text-align:left;padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(118px + env(safe-area-inset-bottom,0px));min-height:100vh}
+#lista .w{padding-inline:20px}
+.cab{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;gap:14px;align-items:center}
+.cab img{width:58px;height:58px;border-radius:50%;display:block}
+.cab h1{font-size:25px}.cab p{font-size:13px;color:var(--mut);margin-top:3px}
+.cab button{width:44px;padding:0;border:0;border-radius:50%;background:var(--pil)}.cab svg{width:20px;height:20px;display:block;margin:auto}
+.bus{display:flex;align-items:center;gap:12px;background:var(--cam);border-radius:16px;padding:0 16px;margin-top:16px;color:var(--mut)}.bus svg{width:19px;height:19px;flex:none}
+.bus input{flex:1;height:46px;border:0;background:none;padding:0;font-size:16px;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}.bus input::placeholder{color:var(--mut)}.bus:focus-within{outline:2px solid var(--royal)}
+.tit{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.tit h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.tit button{border:0;background:none;padding:0;color:var(--royal);font-size:14px}
+.filtros{display:grid;gap:8px;padding:4px 0 10px}.filtros .op{justify-content:flex-start}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button,.filtros .op button{padding:0 6px;font-size:13px;font-weight:600}.filtros .op button{padding:0 14px}
+.itens{list-style:none;margin:0;padding:0}.itens li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-bottom:1px solid var(--line)}
+.itens button{border:0;border-radius:8px;background:none}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;text-align:left;font-weight:400;min-height:50px}
+.ab b{display:block;font-size:15px;line-height:1.25;font-weight:700}.ab small{display:block;font-size:13px;line-height:1.3;color:var(--mut);margin-top:1px}
+.ab i{font-style:normal;font-size:13px;font-weight:600;color:var(--royal);background:var(--pil);border-radius:99px;padding:3px 10px;white-space:nowrap}.sem .ab i{color:var(--mut)}
+.st{padding:0}.st svg{width:21px;height:21px;display:block;margin:auto;color:var(--mut)}
+.nada{color:var(--mut);padding:26px 0;font-size:15px}
+#vafi{text-align:center}#vafi .tit,#vfav .tit,#vconf .tit{min-height:44px}
+.vis{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-top:8px}
+#nota{font-size:76px;font-weight:800;line-height:1.05;letter-spacing:-.03em}#dica{font-weight:600;font-size:17px;min-height:26px}
+.reg{position:relative;height:58px;margin:14px 0 6px}.reg i{position:absolute;bottom:0;width:2px;height:18px;background:var(--line);left:calc(var(--i)*10%);transform:translateX(-1px)}.reg i.m{height:34px;width:4px;background:var(--royal);border-radius:2px;transform:translateX(-2px)}
+#agu{position:absolute;bottom:0;left:50%;width:6px;height:52px;margin-left:-3px;border-radius:3px;background:var(--mut);opacity:.35;transition:left .12s linear}
+.ok #agu,.ok #nota{color:#1E8E5A}.ok #agu{background:#1E8E5A}.viva #agu{opacity:1}
+#mic{background:var(--fill);border-color:var(--fill);color:#fff;width:100%;margin-top:12px;border-radius:14px;min-height:48px}
+#cordas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}#cordas button{padding:6px 0;border-radius:14px;font-size:18px;min-height:58px;line-height:1.15}#cordas small{display:block;font-size:13px;font-weight:500;color:var(--mut)}#cordas .on{border-color:var(--royal);background:var(--pil);color:var(--royal)}
+.car{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;display:grid;gap:10px}.car h3{font-size:16px}.car .op{justify-content:flex-start}.car p{font-size:14px;color:var(--mut)}
+.aba{position:fixed;z-index:4;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px)*.6);max-width:700px;margin:auto;background:var(--card);border-radius:26px;box-shadow:0 4px 24px rgba(27,50,110,.14);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.aba a{position:relative;display:grid;justify-items:center;gap:3px;padding:11px 0 12px;font-size:13px;font-weight:500;color:var(--mut);text-decoration:none}.aba svg{width:25px;height:25px;color:var(--ink)}
+.aba a[aria-current]{color:var(--royal);font-weight:600}.aba a[aria-current] svg{color:var(--royal)}.aba a[aria-current]::after{content:"";position:absolute;bottom:0;left:16%;right:16%;height:4px;border-radius:4px 4px 0 0;background:var(--royal)}
+#dnv input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;text-align:center}
+footer{padding:22px 0 6px;font-size:14px;color:var(--mut);text-align:center}body.mus .aba{display:none}
 </style>
-<header class="capa"><div class="w"><h1>Cantar</h1><p id="resumo"></p></div>
-<svg id="braco" viewBox="0 0 393 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Braço de violão com o acorde de Sol maior"></svg></header>
-<div class="w">
-<div class="filtros"><input id="busca" type="search" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista">
-<div class="seg" id="spl" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div class="seg" id="seg"></div>
-<div class="op"><button id="soac" aria-pressed="false">Só com acordes</button><button id="nova">Nova música</button></div></div>
-<ul id="itens"></ul><p class="mut" id="vazio" hidden>Nenhuma música nesse filtro.</p>
-<p class="mut" style="padding:8px 0">Acordes tirados do cifras.com.br e do Cifra Club, com as seções resumidas. Nas marcadas “a conferir”, desconfie mais. A gravação ao vivo pode estar em outro tom: ajuste no botão Tom.</p>
-<section style="padding:14px 0 26px;display:grid;gap:10px"><p id="off" role="status" style="font-weight:600"></p><p class="mut">Suas anotações, tons e cifras coladas ficam só neste aparelho. Faça uma cópia de vez em quando.</p><div class="op"><button id="bk">Fazer cópia</button><button id="rb">Restaurar cópia</button></div><input type="file" id="arq" accept=".json,application/json" hidden aria-label="Arquivo da cópia"><p class="mut" id="bkm" role="status"></p></section>
-</div>
+<section id="vcif" class="w"><header class="cab"><img src="avatar.png" alt="" width="58" height="58"><div><h1>Acorde.</h1><p>Suas cifras, sempre por perto</p></div><button id="lupa" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></header>
+<label class="bus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="busca" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música ou artista" autocomplete="off"></label>
+<div class="tit"><h2>Cifras</h2><button id="todas"></button></div>
+<div class="filtros" id="filtros" hidden><div class="seg" id="spl" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div class="seg" id="seg"></div><div class="op"><button id="soac" aria-pressed="false">Só com acordes</button></div></div>
+<ul class="itens" id="itens"></ul><p class="nada" id="vazio" hidden>Nenhuma música encontrada.</p></section>
+<section id="vafi" class="w" hidden><div class="tit"><h2>Afinador</h2></div>
+<div class="vis" id="vis"><div id="nota">–</div><div class="reg"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5" class=m></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><span id="agu"></span></div><p id="dica" role="status">Toque em ouvir e puxe uma corda</p><button id="mic">Ouvir o violão</button></div>
+<div class="tit"><h2 style="font-size:17px">Som de cada corda</h2></div><div id="cordas"></div>
+<p class="mut" style="margin-top:12px">Afinação padrão. O áudio é analisado aqui no aparelho e não é gravado. Se o som das cordas não sair, tire o iPhone do silencioso.</p></section>
+<section id="vfav" class="w" hidden><div class="tit"><h2>Favoritos</h2></div><ul class="itens" id="ifav"></ul><p class="nada" id="vfz" hidden>Toque na estrela de uma música para ela aparecer aqui.</p></section>
+<section id="vconf" class="w" hidden><div class="tit"><h2>Config</h2></div>
+<div class="car"><h3 id="resumo"></h3><p>Acordes tirados do cifras.com.br e do Cifra Club, com as seções resumidas. Nas marcadas “a conferir”, desconfie mais. A gravação ao vivo pode estar em outro tom: ajuste no botão Tom.</p><div class="op"><button id="nova">Nova música</button></div></div>
+<div class="car"><h3 id="off" role="status">Uso sem internet</h3><p>Suas anotações, tons e cifras coladas ficam só neste aparelho. Faça uma cópia de vez em quando.</p><div class="op"><button id="bk">Fazer cópia</button><button id="rb">Restaurar cópia</button></div><input type="file" id="arq" accept=".json,application/json" hidden aria-label="Arquivo da cópia"><p id="bkm" role="status"></p></div><footer>Desenvolvido por <b>Guilherme dos Santos Braz</b><br>Técnico de processos e estudante de engenharia mecânica<br><a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></footer></section>
+<nav class="aba" aria-label="Seções"><a href="#lista" data-a="cif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="1.5"/><path d="M4 8.2h16M4 12.4h16M4 16.7h16M8 4v17M12 2.6V21M16 4v17"/><g fill="currentColor"><circle cx="8" cy="12.4" r="1.2"/><circle cx="12" cy="10.3" r="1.2"/><circle cx="16" cy="12.4" r="1.2"/></g></svg>Cifras</a><a href="#afinador" data-a="afi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 3h6.8l3.8 18H4.8zM5.8 17h12.4M12 7v7"/><circle cx="12" cy="14" r="1.1" fill="currentColor"/></svg>Afinador</a><a href="#favoritos" data-a="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 15.7 3 12.4 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 3.4-2 6.7-9 11.5z"/></svg>Favoritos</a><a href="#config" data-a="conf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.2 2.8h3.6l.6 2.6 1.7.9 2.5-.8 1.8 3.1-1.9 1.8v3.2l1.9 1.8-1.8 3.1-2.5-.8-1.7.9-.6 2.6h-3.6l-.6-2.6-1.7-.9-2.5.8-1.8-3.1 1.9-1.8v-3.2L3.6 8.6l1.8-3.1 2.5.8 1.7-.9z"/></svg>Config</a></nav>
 </main>
 
 <main id="tela" hidden>
@@ -101,9 +125,8 @@ dialog h2{font-size:28px}dialog svg{width:210px;display:block;margin:6px auto}
 </main>
 <dialog id="dlg" aria-labelledby="dn"><h2 id="dn"></h2><div id="dd"></div><p class="mut" id="dt"></p><div class="op" style="margin-top:12px"><button id="df">Fechar</button></div></dialog>
 
-<style>footer{border-top:1px solid var(--line);padding:22px 16px 28px;font-size:14px;color:var(--mut)}body.mus footer{display:none}</style>
 <dialog id="dnv" aria-labelledby="nvh"><h2 id="nvh" style="font-size:22px">Nova música</h2><form id="fnv" style="display:grid;gap:10px;margin-top:12px"><input id="nt" required maxlength="80" placeholder="Nome da música" aria-label="Nome da música"><input id="na" maxlength="80" placeholder="Artista" aria-label="Artista"><button style="background:var(--fill);border-color:var(--fill);color:#fff">Criar e colar cifra</button><button type="button" id="nx">Cancelar</button></form></dialog>
-<footer>Desenvolvido por <b>Guilherme dos Santos Braz</b><br>Técnico de processos e estudante de engenharia mecânica<br><a href="https://www.linkedin.com/in/guilherme-santos-66b8162a0" target="_blank" rel="noopener">LinkedIn</a></footer>
+
 
 <script>
 {
@@ -638,7 +661,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){$('off').textConten
 const rede=()=>{$('fonte').parentNode.hidden=!navigator.onLine};addEventListener('online',rede);addEventListener('offline',rede);rede();
 
 /* ---------- lista ---------- */
-const FT=[['todas','Todas'],['fav','Favoritas'],['treino','Treinando'],['toco','Já toco']],ST=[['quero','Quero aprender'],['treino','Treinando'],['toco','Já toco']];
+const FT=[['todas','Todas'],['quero','Quero'],['treino','Treinando'],['toco','Já toco']],ST=[['quero','Quero aprender'],['treino','Treinando'],['toco','Já toco']];
 const estr=on=>`<svg viewBox="0 0 24 24" fill="${on?'#E0A91B':'none'}" stroke="${on?'#E0A91B':'currentColor'}" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>`;
 const lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const prox1=t=>{for(const l of t.split('\n'))if(linAc(l))for(const w of l.trim().split(/\s+/)){const m=w.replace(/^\(/,'').match(RX);if(m)return m[1]+(/^m(?!aj)/.test(m[2])?'m':'')}return''};
@@ -646,18 +669,22 @@ const tem=s=>!!(g(s.id).own||s.x),tomDe=s=>g(s.id).own&&(!s.k||s.novo)?prox1(g(s
 /* músicas criadas pelo usuário vivem em D com id u... */
 function monta(){const id=cur&&cur.id;S.length=0;S.push(...BASE,...Object.keys(D).filter(i=>/^u\d+$/.test(i)&&!D[i].del&&D[i].t).map(i=>({id:i,t:String(D[i].t),a:String(D[i].a||''),d:210,p:'',x:'',novo:1})));if(id)cur=S.find(s=>s.id===id)||cur}
 const tomSom=(s,n)=>{const k=tomDe(s);if(!k)return'–';const v=tr(k,n,false),m=v.match(RX);return flat(v)?FL[pc(m[1])]+m[2]:v};
-let ordem=[];P.pl=P.pl||'x';
-function lista(){monta();const bt=(L,v,k)=>L.map(f=>`<button data-${k}="${f[0]}" aria-pressed="${f[0]===v}">${f[1]}</button>`).join('');
+let ordem=[],aba='cif';P.pl=P.pl||'x';if(!Array.isArray(P.rec))P.rec=[];
+const linha=s=>{const o=g(s.id),st=ST.find(z=>z[0]===o.st),t=tem(s);return`<li class="${t?'':'sem'}"><button class="ab" data-id="${s.id}"><span><b>${esc(s.t)}</b><small>${esc(s.a)}${t&&s.m&&!o.own?' · a conferir':''}${st?' · '+st[1]:''}</small></span><i>${t?'Tom '+esc(tomSom(s,(s.c||0)+(+o.tr||0))):'Sem cifra'}</i></button><button class="st" data-s="${s.id}" aria-label="${o.fav?'Tirar dos favoritos':'Favoritar'}: ${esc(s.t)}">${estr(o.fav)}</button></li>`};
+function lista(){monta();const bt=(L,v,k)=>L.map(f=>`<button data-${k}="${f[0]}" aria-pressed="${f[0]===v}">${f[1]}</button>`).join(''),abc=(a,b)=>tem(b)-tem(a)||a.t.localeCompare(b.t,'pt'),F=!!P.full;
  $('seg').innerHTML=bt(FT,filtro,'f');$('spl').innerHTML=bt([['x','Tudo'],['c','Cantar'],['t','TG Mix']],P.pl,'p');$('soac').setAttribute('aria-pressed',!!P.ac);
- const q=lim($('busca').value.trim()),L=S.filter(s=>(P.pl==='x'||s.p.includes(P.pl))&&(!P.ac||tem(s))&&(!q||lim(s.t+' '+s.a).includes(q))&&(filtro==='todas'||(filtro==='fav'?g(s.id).fav:g(s.id).st===filtro)));
- L.sort((a,b)=>tem(b)-tem(a)||a.t.localeCompare(b.t,'pt'));ordem=L.map(s=>s.id);
- $('itens').innerHTML=L.map(s=>{const o=g(s.id),st=ST.find(z=>z[0]===o.st),t=tem(s);return`<li class="${t?'':'sem'}"><button class="ab" data-id="${s.id}"><b>${esc(s.t)}</b><span>${esc(s.a)}</span><span>${t?`Tom <i>${esc(tomSom(s,(s.c||0)+(+o.tr||0)))}</i>`:'Sem acordes ainda'}${t&&s.m&&!o.own?' · a conferir':''}${st?' · '+st[1]:''}</span></button><button class="st" data-s="${s.id}" aria-label="Favoritar ${esc(s.t)}">${estr(o.fav)}</button></li>`}).join('');
- $('vazio').hidden=!!L.length;$('resumo').textContent=S.length+' músicas, '+S.filter(tem).length+' com acordes'}
+ $('filtros').hidden=!F;$('todas').textContent=F?'Mostrar menos':'Ver todas →';
+ const q=lim($('busca').value.trim()),L=S.filter(s=>(!q||lim(s.t+' '+s.a).includes(q))&&(!F||(P.pl==='x'||s.p.includes(P.pl))&&(!P.ac||tem(s))&&(filtro==='todas'||g(s.id).st===filtro))).sort(abc);
+ let M=L;if(!F&&!q){const R=P.rec.map(i=>S.find(s=>s.id===i)).filter(Boolean).slice(0,10);M=[...R,...L.filter(s=>!R.includes(s))].slice(0,10)}
+ const V=S.filter(s=>g(s.id).fav).sort(abc);ordem=(aba==='fav'?V:L).map(s=>s.id);
+ $('itens').innerHTML=M.map(linha).join('');$('vazio').hidden=!!M.length;$('ifav').innerHTML=V.map(linha).join('');$('vfz').hidden=!!V.length;
+ $('resumo').textContent=S.length+' músicas, '+S.filter(tem).length+' com acordes'}
+$('todas').onclick=()=>{P.full=!P.full;loc();lista();scrollTo(0,0)};$('lupa').onclick=()=>$('busca').focus();
 $('spl').onclick=e=>{const b=e.target.closest('button');if(b){P.pl=b.dataset.p;loc();lista()}};$('soac').onclick=()=>{P.ac=!P.ac;loc();lista()};
 $('nova').onclick=()=>{$('fnv').reset();$('dnv').showModal()};$('nx').onclick=()=>$('dnv').close();
 $('fnv').onsubmit=e=>{e.preventDefault();const t=$('nt').value.trim();if(!t)return;const id='u'+Date.now();muda(id,{t,a:$('na').value.trim()});monta();$('dnv').close();location.hash='m-'+id;setTimeout(()=>$('edita').click(),120)};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;lista()}};$('busca').oninput=lista;
-$('itens').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){muda(b.dataset.s,{fav:!g(b.dataset.s).fav});lista()}else location.hash='m-'+b.dataset.id};
+$('itens').onclick=$('ifav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){muda(b.dataset.s,{fav:!g(b.dataset.s).fav});lista()}else location.hash='m-'+b.dataset.id};
 
 /* ---------- música ---------- */
 const est=()=>{const o=g(cur.id),c0=cur.c||0,c=o.cp??c0,t=+o.tr||0;return{o,c0,c,t,n:t-(c-c0)}};
@@ -704,14 +731,37 @@ function passo(t){if(!anda)return;const dt=Math.min(100,t-(ult||t));ult=t;if(Mat
  y+=tot/cur.d*P.v*dt/1000;scrollTo(0,y);if(y>=fim){para();return}requestAnimationFrame(passo)}
 $('rola').onclick=()=>{if(anda)return para();const f=$('folha').getBoundingClientRect();if(f.bottom<innerHeight-80)scrollTo(0,0);anda=1;y=scrollY;ult=0;$('rola').textContent='Parar';navigator.wakeLock?.request('screen').then(w=>anda?trava=w:w.release()).catch(()=>{});requestAnimationFrame(passo)};
 $('vel').onclick=()=>{const V=[.5,.75,1,1.5,2,3];P.v=V[(V.indexOf(P.v)+1)%V.length];loc();pinta()};
-let topoL=0;
-function rota(){para();monta();conf=0;$('apaga').textContent='Apagar música';const s=S.find(s=>'#m-'+s.id===location.hash);if(s&&!cur)topoL=scrollY;cur=s||null;if(!ordem.length)lista();$('dlg').open&&$('dlg').close();edt(false);$('onde').textContent='';$('lista').hidden=!!s;$('tela').hidden=!s;document.body.classList.toggle('mus',!!s);if(s){pinta();scrollTo(0,0)}else{lista();scrollTo(0,topoL)}}
-$('volta').onclick=()=>location.hash='lista';addEventListener('hashchange',rota);
-/* braço de violão da capa */
-{let h='<rect width="393" height="132" fill="#1B3E99"/><rect y="12" width="393" height="108" fill="#16347F"/><rect y="12" width="22" height="108" fill="#EAF4FD"/>';
-[112,196,276,352].forEach(x=>h+=`<rect x="${x}" y="12" width="4" height="108" fill="#8FC9F0"/>`);[236,316].forEach((x,i)=>i||(h+=`<circle cx="${x}" cy="66" r="6" fill="#8FC9F0" opacity=".55"/>`));
-for(let i=0;i<6;i++)h+=`<path d="M0 ${24+i*17}H393" stroke="${i>2?'#F0C44C':'#EAF4FD'}" stroke-width="${1.2+i*.4}"/>`;
-[[236,24],[156,92],[236,109]].forEach(([x,y])=>h+=`<circle cx="${x}" cy="${y}" r="13" fill="#58B4EA"/><circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#fff" stroke-width="2"/>`);$('braco').innerHTML=h}
+const topos={};const ABA={'#afinador':'afi','#favoritos':'fav','#config':'conf'};
+function rota(){para();monta();conf=0;$('apaga').textContent='Apagar música';const s=S.find(s=>'#m-'+s.id===location.hash);
+ if(!cur&&!$('lista').hidden)topos[aba]=ultY;cur=s||null;if(!ordem.length)lista();$('dlg').open&&$('dlg').close();edt(false);$('onde').textContent='';
+ $('lista').hidden=!!s;$('tela').hidden=!s;document.body.classList.toggle('mus',!!s);
+ if(s){P.rec=[s.id,...P.rec.filter(i=>i!==s.id)].slice(0,10);loc();pinta();scrollTo(0,0)}
+ else{aba=ABA[location.hash]||'cif';['cif','afi','fav','conf'].forEach(k=>$('v'+k).hidden=k!==aba);document.querySelectorAll('.aba a').forEach(a=>a.dataset.a===aba?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));lista();scrollTo(0,topos[aba]||0)}
+ if(s||aba!=='afi')calaMic()}
+let ultY=0;addEventListener('scroll',()=>ultY=scrollY,{passive:true});
+$('volta').onclick=()=>location.hash={afi:'afinador',fav:'favoritos',conf:'config'}[aba]||'lista';addEventListener('hashchange',rota);
+/* ---------- afinador ---------- */
+const CO=[['E','6ª',82.41],['A','5ª',110],['D','4ª',146.83],['G','3ª',196],['B','2ª',246.94],['E','1ª',329.63]];
+let ac=null,fluxo=null,an=null,buf=null,pedido=0,hist=[],mudo=0;
+$('cordas').innerHTML=CO.map((c,i)=>`<button data-i="${i}" aria-label="Tocar a ${c[1]} corda, ${c[0]}">${c[0]}<small>${c[1]}</small></button>`).join('');
+const audio=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
+$('cordas').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{const c=audio(),o=c.createOscillator(),v=c.createGain(),t=c.currentTime;o.setPeriodicWave(c.createPeriodicWave(new Float32Array(8),new Float32Array([0,1,.7,.5,.35,.2,.12,.08])));o.frequency.value=CO[b.dataset.i][2];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.5,t+.01);v.gain.exponentialRampToValueAtTime(.001,t+2.6);o.connect(v).connect(c.destination);o.start(t);o.stop(t+2.7);mudo=performance.now()+2700}catch(x){$('dica').textContent='Não consegui tocar o som neste navegador.'}};
+/* frequência fundamental pelo método YIN */
+function tomDoSom(x,sr){const W=x.length>>1,mx=Math.min(W-1,Math.floor(sr/60)),mn=Math.floor(sr/500);let en=0;for(let i=0;i<W;i++)en+=x[i]*x[i];if(Math.sqrt(en/W)<.006)return 0;
+ const d=new Float32Array(mx+1);let soma=0;d[0]=1;for(let l=1;l<=mx;l++){let q=0;for(let i=0;i<W;i++){const k=x[i]-x[i+l];q+=k*k}soma+=q;d[l]=soma?q*l/soma:1}
+ for(let l=mn;l<mx;l++)if(d[l]<.15){while(l+1<mx&&d[l+1]<d[l])l++;const a=d[l-1],b=d[l],c=d[l+1],m=a+c-2*b;return sr/(l+(m?(a-c)/(2*m):0))}return 0}
+function calaMic(){cancelAnimationFrame(pedido);pedido=0;fluxo?.getTracks().forEach(t=>t.stop());fluxo=null;an=null;hist=[];$('mic').textContent='Ouvir o violão';$('vis').className='vis';$('nota').textContent='–';$('agu').style.left='50%';$('dica').textContent='Toque em ouvir e puxe uma corda';document.querySelectorAll('#cordas .on').forEach(b=>b.classList.remove('on'))}
+let ultT=0,somT=0;
+function escuta(t){if(!an)return;pedido=requestAnimationFrame(escuta);if(t-ultT<70)return;ultT=t;an.getFloatTimeDomainData(buf);const f=performance.now()<mudo?0:tomDoSom(buf,ac.sampleRate);
+ if(!f){if(t-somT>1500){hist=[];$('vis').className='vis';$('dica').textContent='Puxe uma corda por vez'}return}
+ somT=t;hist.push(f);if(hist.length>5)hist.shift();const m=[...hist].sort((a,b)=>a-b)[hist.length>>1];let k=0,ct=1e9;CO.forEach((c,i)=>{const x=1200*Math.log2(m/c[2]);if(Math.abs(x)<Math.abs(ct)){ct=x;k=i}});
+ const ok=Math.abs(ct)<=5;$('nota').textContent=CO[k][0];$('vis').className='vis viva'+(ok?' ok':'');$('agu').style.left=50+Math.max(-50,Math.min(50,ct))+'%';
+ $('dica').textContent=CO[k][1]+' corda: '+(ok?'afinada':ct<0?'aperte um pouco':'afrouxe um pouco');document.querySelectorAll('#cordas button').forEach((b,i)=>b.classList.toggle('on',i===k))}
+$('mic').onclick=async()=>{if(fluxo)return calaMic();try{const c=audio();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  if(aba!=='afi'||cur){s.getTracks().forEach(t=>t.stop());return}
+  fluxo=s;an=c.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);c.createMediaStreamSource(s).connect(an);$('mic').textContent='Parar';$('dica').textContent='Puxe uma corda por vez';somT=0;pedido=requestAnimationFrame(escuta)}
+ catch(x){$('dica').textContent=x&&x.name==='NotAllowedError'&&'Microfone bloqueado. Libere nos ajustes ou afine pelo som das cordas.'||'Sem acesso ao microfone. Afine pelo som das cordas.'}};
+document.addEventListener('visibilitychange',()=>document.hidden&&calaMic());
 rota();
 }
 </script>
