@@ -95,7 +95,7 @@ footer{padding:22px 0 6px;font-size:14px;color:var(--mut);text-align:center}body
 .pas button{border:0;background:var(--ceu);font-size:22px;padding:0}.pas small{display:block;font-size:13px;color:var(--mut);line-height:1.2}.pas b{font-size:19px;line-height:1.25}
 .op{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.op button{font-size:14px}
 .ac.to,#folha pre b.to{background:var(--fill);color:#fff}#folha pre b.to{border-radius:4px}
-.sec h2[data-ini]{padding:0}.sec h2 button{min-height:44px;border:0;background:none;color:inherit;font-weight:700;font-size:15px}.sec h2:has(button){margin:-10px 0 0}
+.sec h2[data-ini]{padding:0}.sec h2 button{min-height:44px;border:0;background:none;color:inherit;font-weight:700;font-size:15px}.sec h2:has(button){margin:-8px 0 0}.sec h2 svg{width:11px;height:11px;margin-right:7px}
 .barra .w{align-items:center}#btoca{width:52px;padding:0;background:var(--fill);border-color:var(--fill);color:#fff;flex:none}#btoca:disabled{opacity:.4}#btoca svg{width:22px;height:22px;display:block;margin:auto}#bbanda{flex:1;max-width:160px}
 .pb{display:grid;gap:10px;text-align:center}#pban{max-width:720px;margin:0 auto 8px;padding:4px 16px 10px;border-bottom:1px solid var(--line);max-height:62vh;overflow-y:auto}
 .bl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pb small{display:block;font-size:13px;color:var(--mut);line-height:1.2}
@@ -103,18 +103,18 @@ footer{padding:22px 0 6px;font-size:14px;color:var(--mut);text-align:center}body
 .pb .pas b{white-space:nowrap;font-size:17px}.pb .op{justify-content:center!important}
 .vs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.vs label{font-size:13px;font-weight:600;color:var(--mut)}.vs input{width:100%;height:32px;accent-color:#1F5BD0;margin:0}
 #aviso{padding-block:10px 0}
-.sec{padding-block:18px 4px}.sec h2{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:8px}
-.lin{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-bottom:8px}
-.ac{min-width:52px;min-height:46px;padding:0 10px;background:var(--ceu);border:0;color:var(--royal);font-weight:700;font-size:calc(19px*var(--z,1))}
-.vz{color:var(--gold);font-weight:700;font-size:16px;padding-inline:4px}
+.sec{padding-block:14px 4px}.sec h2{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:12px}.fim{margin-top:20px}.fim .seg button{padding:0;white-space:nowrap}#minha{padding-top:12px}
+.fer{flex-wrap:nowrap;gap:6px}.fer button{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap}#tela>.w{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.lin{display:flex;align-items:center;gap:8px}.lin+.lin{margin-top:8px}.as{flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ac{width:calc((100% - (var(--n) - 1)*8px)/var(--n));min-height:56px;padding:0 2px;border-radius:14px;background:var(--ceu);border:0;color:var(--royal);font-weight:700;font-size:calc(21px*var(--z,1))}
+.vz{color:var(--gold);font-weight:700;font-size:16px;flex:none}
 #folha pre{font:calc(13px*var(--z,1))/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;text-align:left;overflow-x:auto;margin:0;padding:4px 0}
 #folha pre b{color:var(--royal);cursor:pointer}
 .rit{display:flex;justify-content:center;gap:2px;margin-top:8px}.rit span{flex:1 1 0;max-width:24px;height:34px;border-radius:6px;background:var(--ceu);display:grid;place-items:center;font-weight:700;color:var(--royal)}.rit .n{background:none;color:var(--mut)}.rit .g{margin-left:5px}
-.not{padding-block:22px 8px;display:grid;gap:8px}.not label{font-weight:700;font-size:15px;color:var(--mut)}
 textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-size:16px}
 #ed textarea{font:16px/1.45 "JetBrains Mono",ui-monospace,monospace;min-height:260px;white-space:pre;overflow-x:auto}
 #ed{padding-block:14px;display:grid;gap:10px}
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:14px 100px}.nav button{font-size:14px;line-height:1.2;padding:8px}
 .barra{position:fixed;inset:auto 0 0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 .barra .w{display:flex;gap:8px;justify-content:center}.barra button{padding:0 12px}#rola{flex:1;max-width:220px;background:var(--fill);border-color:var(--fill);color:#fff}
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(320px,90vw);text-align:center}dialog::backdrop{background:rgba(10,20,45,.55)}
@@ -126,15 +126,13 @@ dialog h2{font-size:28px}dialog svg{width:210px;display:block;margin:6px auto}
 <div class="pas"><button id="tm" aria-label="Descer meio tom">−</button><div><small>Tom</small><b id="vt"></b></div><button id="tp" aria-label="Subir meio tom">+</button></div>
 <div class="pas"><button id="cm" aria-label="Capotraste uma casa abaixo">−</button><div><small>Capotraste</small><b id="vc"></b></div><button id="cp" aria-label="Capotraste uma casa acima">+</button></div>
 </div>
-<div class="op"><button id="facil">Capo mais fácil</button><button id="simp" aria-pressed="false">Simplificar</button><button id="orig">Original</button><button id="zm" aria-label="Diminuir letra">A−</button><button id="zp" aria-label="Aumentar letra">A+</button></div>
+<div class="op fer"><button id="facil">Capo fácil</button><button id="simp" aria-pressed="false">Simplificar</button><button id="orig">Original</button><button id="zm" aria-label="Diminuir letra">A−</button><button id="zp" aria-label="Aumentar letra">A+</button></div>
 <p class="mut" id="aviso" role="status"></p>
 <div id="ritmo"></div>
 <div id="folha"></div>
 <div id="ed" hidden><h2 style="font-size:20px">Minha versão</h2><p class="mut">Cole ou escreva sua cifra. Seções entre colchetes, como [Refrão]. O tom e o capo funcionam nela também.</p><textarea id="txt" aria-label="Texto da minha versão" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="op"><button id="sv" aria-pressed="true">Salvar</button><button id="cx">Cancelar</button><button id="rs">Voltar à cifra pronta</button></div></div>
-<div class="not"><span class="mut" style="font-weight:700">Como está essa música?</span><div class="seg" style="grid-template-columns:repeat(3,1fr)" id="sts"></div>
-<label for="obs">Anotações</label><textarea id="obs" rows="3" placeholder="Ex.: entrar depois da segunda volta"></textarea><p class="mut" id="onde"></p>
-<div class="op"><button id="edita">Editar ou colar cifra</button><button id="apaga" hidden>Apagar música</button></div><p><a id="fonte" target="_blank" rel="noopener">Abrir a cifra com letra no site</a></p></div>
-<div class="nav"><button id="ant"></button><button id="prox"></button></div>
+<div class="sec cd fim"><h2>Como está essa música?</h2><div class="seg" style="grid-template-columns:repeat(3,1fr)" id="sts"></div></div>
+<p class="mut" id="onde" role="status"></p><div class="op" id="minha"><button id="edita">Editar cifra</button><button id="apaga" hidden>Apagar música</button></div>
 </div>
 <div class="barra"><div class="pb" id="pban" hidden></div><div class="w"><button id="btoca"></button><button id="bbanda" aria-expanded="false" aria-controls="pban">Banda</button><button id="rola">Rolar</button><button id="vel" aria-label="Velocidade da rolagem">1×</button></div></div>
 </main>
@@ -709,7 +707,7 @@ let D={},cur=null,filtro='todas',editando=false,P={z:1,v:1};
 const lsk='cantar-v1';
 try{const j=JSON.parse(localStorage.getItem(lsk)||'{}');D=j.D||{};P=Object.assign(P,j.P)}catch(e){}
 const g=id=>D[id]||{},loc=()=>{try{localStorage.setItem(lsk,JSON.stringify({D,P}));return true}catch(e){return false}};
-function muda(id,o){D[id]={...g(id),...o,em:Date.now()};$('onde').textContent=loc()?'Salvo neste aparelho.':'Não consegui salvar: a memória do navegador está cheia ou bloqueada.'}
+function muda(id,o){D[id]={...g(id),...o,em:Date.now()};$('onde').textContent=loc()?'':'Não consegui salvar: a memória do navegador está cheia ou bloqueada.'}
 navigator.storage?.persist?.().catch(()=>{});
 /* cópia de segurança */
 $('bk').onclick=async()=>{const n='cantar-copia.json',f=new File([JSON.stringify({app:'cantar',D,P})],n,{type:'application/json'});
@@ -722,7 +720,6 @@ $('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 /* uso sem internet */
 if('serviceWorker'in navigator&&location.protocol!=='file:'){$('off').textContent='Preparando o uso sem internet…';
  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('off').textContent='Pronto para usar sem internet.').catch(()=>$('off').textContent='Ainda não ficou pronto para uso sem internet. Abra de novo com conexão.')}
-const rede=()=>{$('fonte').parentNode.hidden=!navigator.onLine};addEventListener('online',rede);addEventListener('offline',rede);rede();
 
 /* ---------- lista ---------- */
 const FT=[['todas','Todas'],['quero','Quero'],['treino','Treinando'],['toco','Já toco']],ST=[['quero','Quero aprender'],['treino','Treinando'],['toco','Já toco']];
@@ -763,16 +760,16 @@ function pinta(){const{o,c,c0,t,n}=est(),fl=flat(tr(tomDe(cur)||'C',n,false)),cv
  $('aviso').textContent=!tem(cur)?'':(cur.m&&!o.own?'Acordes a conferir. ':'')+(cur.n&&!o.own?cur.n+' ':'')+(o.own?'Mostrando a sua versão. ':'')+(c?'Com o capo na '+c+'ª casa, toque as formas abaixo.':'Toque num acorde para ver o desenho.');
  const bv=cur.b&&BD[cur.id]&&Math.abs(cur.b-BD[cur.id].b)<6;$('ritmo').innerHTML=cur.r?`<section class="sec" style="padding-bottom:0"><h2>Batida${bv?', '+Math.round(BD[cur.id].b)+' bpm':''}</h2><div class="rit" role="img" aria-label="Batida">${cur.r.split(' ').map(q=>[...q].map((k,i)=>`<span class="${k==='-'?'n':''}${i?'':' g'}">${k==='D'?'↓':k==='U'?'↑':'·'}</span>`).join('')).join('')}</div></section>`:'';
  const L=cifra().replace(/\r/g,'').split('\n'),temTxt=L.some(l=>l.trim()&&!/^\s*\[.*\]\s*$/.test(l)&&!linAc(l));let h='';
- if(!temTxt){let ab=0,ni=0;L.forEach(l=>{const m=l.match(/^\s*\[(.*)\]\s*$/);if(m){h+=(ab?'</section>':'')+`<section class="sec"><h2><button data-ini="${ni}" aria-label="Tocar com a banda a partir de ${esc(m[1])}">${esc(m[1])}</button></h2>`;ab=1}
-   else if(l.trim()){if(!ab){h+='<section class="sec">';ab=1}let ant='';h+='<div class="lin">'+l.trim().split(/\s+/).map(w=>{if(!RX.test(w)){const k=w.replace(/^\((?=[A-G])/,'').replace(/(?<=^[^(]*)\)$/,'');if(!RX.test(k))return/\d/.test(w)?`<span class="vz">${esc(w.replace(/[()]/g,''))}</span>`:'';w=k}const v=cv(w),ix=ni++;if(P.s&&v===ant)return'';ant=v;return`<button class="ac" data-i="${ix}" data-c="${esc(v)}">${esc(v)}</button>`}).join('')+'</div>'}});h+=ab?'</section>':''}
+ if(!temTxt){let ab=0,ni=0;L.forEach(l=>{const m=l.match(/^\s*\[(.*)\]\s*$/);if(m){h+=(ab?'</section>':'')+`<section class="sec cd"><h2><button data-ini="${ni}" aria-label="Tocar com a banda a partir de ${esc(m[1])}"><svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1.5 0l8 5-8 5z"/></svg>${esc(m[1])}</button></h2>`;ab=1}
+   else if(l.trim()){if(!ab){h+='<section class="sec cd">';ab=1}let ant='',vz='',B=[];l.trim().split(/\s+/).forEach(w=>{if(!RX.test(w)){const k=w.replace(/^\((?=[A-G])/,'').replace(/(?<=^[^(]*)\)$/,'');if(!RX.test(k)){if(/\d/.test(w))vz+=`<span class="vz">${esc(w.replace(/[()]/g,''))}</span>`;return}w=k}const v=cv(w),ix=ni++;if(P.s&&v===ant)return;ant=v;B.push([ix,esc(v),v.length])});
+    const mx=Math.max(1,Math.floor(((vz?297:333)+8)/(Math.max(3,...B.map(b=>b[2]))*14.5*P.z+16))),q=B.length,nc=q<=mx?q:mx>2&&q%3===0&&q%mx?3:mx;h+=`<div class="lin"><div class="as" style="--n:${Math.max(1,nc)}">`+B.map(b=>`<button class="ac" data-i="${b[0]}" data-c="${b[1]}">${b[1]}</button>`).join('')+'</div>'+vz+'</div>'}});h+=ab?'</section>':''}
  else{let ni=0;h='<pre>'+L.map(l=>{if(/^\s*\[.*\]\s*$/.test(l))return'\n'+esc(l.trim());if(!linAc(l))return esc(l);
    let out='',pos=0;l.replace(/\S+/g,(w,i)=>{const pre=/^\((?=[A-G])/.test(w)?'(':'',k0=w.slice(pre.length),suf=!RX.test(k0)&&k0.endsWith(')')?')':'',k=suf?k0.slice(0,-1):k0,v=RX.test(k)?cv(k):null;
     const gap=Math.max(i-pos,pos?1:0);out+=' '.repeat(gap)+pre+(v?`<b data-i="${ni++}" data-c="${esc(v)}">${esc(v)}</b>`:esc(k))+suf;pos+=gap+pre.length+(v||k).length+suf.length});return out}).join('\n')+'</pre>'}
- if(!tem(cur))h='<div style="padding:34px 0 10px"><p style="font-weight:700;font-size:18px">Sem acordes ainda</p><p class="mut" style="margin:6px 0 14px">Abra a cifra no link abaixo, copie e cole aqui.</p><button id="cola" style="background:var(--fill);border-color:var(--fill);color:#fff">Colar cifra</button></div>';
- $('folha').innerHTML=h;if($('cola'))$('cola').onclick=()=>$('edita').click();$('apaga').hidden=!cur.novo;$('rs').hidden=!cur.x;
+ if(!tem(cur))h='<div style="padding:34px 0 10px"><p style="font-weight:700;font-size:18px">Sem acordes ainda</p><p class="mut" style="margin:6px 0 14px">Ache a cifra no <a target="_blank" rel="noopener" href="https://www.cifraclub.com.br/?q='+encodeURIComponent(cur.t+' '+cur.a)+'">Cifra Club</a>, copie e cole aqui.</p><button id="cola" style="background:var(--fill);border-color:var(--fill);color:#fff">Colar cifra</button></div>';
+ $('folha').innerHTML=h;if($('cola'))$('cola').onclick=()=>$('edita').click();$('apaga').hidden=!cur.novo;$('minha').hidden=!cur.novo&&!o.own;$('btoca').disabled=!tem(cur);$('rs').hidden=!cur.x;
  $('sts').innerHTML=ST.map(s=>`<button data-st="${s[0]}" aria-pressed="${o.st===s[0]}">${s[1]}</button>`).join('');
- if(document.activeElement!==$('obs'))$('obs').value=o.obs||'';$('fonte').href=cur.u||'https://www.cifraclub.com.br/?q='+encodeURIComponent(cur.t+' '+cur.a);$('fonte').textContent=cur.u?'Abrir a cifra com letra no site':'Procurar no Cifra Club';
- const O=ordem.includes(cur.id)?ordem.map(i=>S.find(s=>s.id===i)).filter(Boolean):S,i=O.findIndex(s=>s.id===cur.id),a=O[(i+O.length-1)%O.length],p=O[(i+1)%O.length];$('ant').textContent='Anterior: '+a.t;$('prox').textContent='Próxima: '+p.t;$('ant').onclick=()=>location.hash='m-'+a.id;$('prox').onclick=()=>location.hash='m-'+p.id}
+}
 const aj=o=>{muda(cur.id,o);pinta();if(BN)BN.son=est().t+est().c0},lt=v=>v>6?v-12:v<-5?v+12:v;
 $('tm').onclick=()=>aj({tr:lt(est().t-1)});$('tp').onclick=()=>aj({tr:lt(est().t+1)});
 $('cm').onclick=()=>aj({cp:Math.max(0,est().c-1)});$('cp').onclick=()=>aj({cp:Math.min(9,est().c+1)});
@@ -780,7 +777,6 @@ $('orig').onclick=()=>{P.s=false;aj({tr:0,cp:cur.c||0})};$('simp').onclick=()=>{
 $('facil').onclick=()=>{const{c0,t}=est(),A=acordes();let best=null;for(let c=0;c<=7;c++){const n=t-(c-c0),b=A.reduce((q,x)=>{const v=tr(x,n,false),f=forma(P.s?simp(v):v);return q+(f&&f.bar?1:0)},0),p=b*10+c;if(!best||p<best.p)best={c,b,p}}
  aj({cp:best.c});$('aviso').textContent=(best.c?'Capo na '+best.c+'ª casa':'Sem capo')+': '+(best.b?best.b+(best.b>1?' acordes':' acorde')+' com pestana, o mínimo para esse tom.':'nenhuma pestana.')};
 $('fav').onclick=()=>aj({fav:!g(cur.id).fav});$('sts').onclick=e=>{const b=e.target.closest('button');if(b)aj({st:g(cur.id).st===b.dataset.st?'':b.dataset.st})};
-$('obs').oninput=()=>muda(cur.id,{obs:$('obs').value});
 $('folha').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,f=forma(c);$('dn').textContent=c;$('dd').innerHTML=dese(c);$('dt').textContent=f?.ap?'Desenho simplificado desse acorde.':f?.bx?'Com o baixo em '+f.bx+', se conseguir.':f?.bar?'Pestana na '+f.bar+'ª casa.':'';$('dlg').showModal()};
 $('df').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 let conf=0;$('apaga').onclick=()=>{if(!conf){conf=1;$('apaga').textContent='Toque de novo para apagar';return}muda(cur.id,{del:1,own:'',obs:''});location.hash='lista'};
